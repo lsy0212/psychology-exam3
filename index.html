@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>심리학의 이해 (9~14장) 핵심 암기장 & 자유 문제풀이</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-fade {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- 상단 고정 네비게이션 바 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- 타이틀 영역 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm shrink-0">
+            Ψ
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                심리학의 이해 학습 노트
+              </h1>
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                9장 ~ 14장
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">
+              설명 보고 용어 맞추기 암기장 · 시간 제한 없는 자유 문제풀이 (35문항)
+            </p>
+          </div>
+        </div>
+
+        <!-- 메인 2개 탭 전환 -->
+        <nav class="flex bg-slate-100 p-1 rounded-xl w-full sm:w-auto" role="tablist">
+          <button id="tab-btn-study" onclick="switchTab('study')"
+            class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-sm">
+            🧠 핵심 암기장 (용어 맞추기)
+          </button>
+          <button id="tab-btn-quiz" onclick="switchTab('quiz')"
+            class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            ✏️ 자유 문제풀이 (35문항)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: 핵심 암기장 (설명 보고 용어 맞추기)                            -->
+    <!-- ===================================================================== -->
+    <section id="section-study" class="space-y-6">
+      <!-- 상단 요약 & 컨트롤 박스 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              설명을 읽고 핵심 심리학 용어를 떠올려 보세요!
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              카드 앞면의 <strong>개념 설명</strong>을 보고 머릿속으로 용어를 떠올리거나 입력창에 적은 뒤, <strong>[용어 확인하기]</strong>를 눌러 정답을 체크하세요.
+            </p>
+          </div>
+
+          <!-- 암기 진행률 & 전체 펼치기 -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl min-w-[160px]">
+              <div class="flex items-center justify-between text-xs font-bold mb-1">
+                <span class="text-slate-600">암기 완료율</span>
+                <span id="study-progress-label" class="text-indigo-600">0 / 44 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div id="study-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <button id="toggle-all-terms-btn" onclick="toggleAllRevealed()"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+              👁️ 전체 정답 펼치기
+            </button>
+          </div>
+        </div>
+
+        <!-- 챕터 필터 + 미암기만 보기 + 검색 -->
+        <div class="pt-3 border-t border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div id="chapter-filter-bar" class="flex flex-wrap gap-1.5">
+            <!-- JS로 챕터 버튼 생성 -->
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" id="unmemorized-only-chk" onchange="renderStudyCards()"
+                class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+              <span>미암기만 보기</span>
+            </label>
+            <input type="text" id="study-search-input" oninput="renderStudyCards()"
+              placeholder="개념 설명 또는 용어 검색..."
+              class="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 w-48 sm:w-60">
+          </div>
+        </div>
+      </div>
+
+      <!-- 암기 카드 그리드 -->
+      <div id="study-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS로 동적 생성 -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: 자유 문제풀이 (시간 제한 없는 연습, 총 35문항)                   -->
+    <!-- ===================================================================== -->
+    <section id="section-quiz" class="hidden space-y-5">
+      <!-- 상단 안내 및 전체 채점/뷰 컨트롤 바 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">자유 문제풀이 연습장 (총 35문항)</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                시간 제한 없음 · 즉시 정답 확인 가능
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">
+              객관식 30문항(단일정답 24 + 복수정답 6)과 단답식 5문항(31~35번)을 자유롭게 풀어보세요. 문항별 <strong>[정답 바로 확인]</strong>으로 즉시 해설을 볼 수 있습니다.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="quiz-view-toggle-btn" onclick="toggleQuizViewMode()"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+              📄 한 문제씩 보기
+            </button>
+            <button onclick="gradeAllQuestions()"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              📊 전체 채점 및 오답 모아보기
+            </button>
+          </div>
+        </div>
+
+        <!-- 범위 선택 및 초기화 버튼 -->
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-500">풀이 범위:</span>
+            <select id="quiz-filter-select" onchange="applyQuizFilter()"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="all">전체 35문항 (객관식 30 + 단답식 5)</option>
+              <option value="9">9장. 동기와 정서 (1~5번)</option>
+              <option value="10">10장. 성격 (6~10번)</option>
+              <option value="11">11장. 사회행동 (11~15번)</option>
+              <option value="12">12장. 심리장애와 치료 (16~20번)</option>
+              <option value="13">13장. 스트레스와 건강 (21~25번)</option>
+              <option value="14">14장. 긍정심리학과 행복한 삶 (26~30번)</option>
+              <option value="multi">[복수정답] 문항만 모아 풀기 (6문항)</option>
+              <option value="short">단답식 문항만 모아 풀기 (31~35번)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="retry-wrong-only-btn" onclick="retryWrongOnly()"
+              class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+              🎯 틀린 문제만 다시 풀기
+            </button>
+            <button onclick="resetAllQuiz()"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+              🔄 전체 초기화
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 전체 채점 결과 및 오답 요약 리포트 (채점 버튼 클릭 시 표시) -->
+      <div id="overall-report-box" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-indigo-200 shadow-sm space-y-5 card-fade">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold text-indigo-600 uppercase tracking-wider">채점 리포트</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5" id="report-score-headline">
+              총 35문항 중 0문항 정답
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="filterToWrongSummary()" id="report-wrong-filter-btn"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+              ❌ 틀린 문제만 보기
+            </button>
+            <button onclick="closeReportBox()"
+              class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 text-slate-600 hover:bg-slate-100 transition">
+              리포트 접기
+            </button>
+          </div>
+        </div>
+
+        <!-- 챕터별 정답 현황 -->
+        <div id="report-chapter-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- JS로 생성 -->
+        </div>
+      </div>
+
+      <!-- 문제 풀이 레이아웃 (좌측 문제 영역 + 우측 빠른 이동 팔레트) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 문제 목록 영역 -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="quiz-list-container" class="space-y-4">
+            <!-- JS로 문제 카드 생성 -->
+          </div>
+
+          <!-- 한 문제씩 보기일 때 하단 이전/다음 바 -->
+          <div id="single-view-nav" class="hidden bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+            <button id="btn-prev-q" onclick="stepSingleQuestion(-1)"
+              class="px-4 py-2 rounded-xl text-sm font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+              ← 이전 문제
+            </button>
+            <span id="single-view-counter" class="text-sm font-extrabold text-slate-700">1 / 35</span>
+            <button id="btn-next-q" onclick="stepSingleQuestion(1)"
+              class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 transition">
+              다음 문제 →
+            </button>
+          </div>
+
+          <!-- 하단 전체 채점 버튼 -->
+          <div class="pt-2 flex justify-center">
+            <button onclick="gradeAllQuestions()"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition">
+              📊 전체 채점 및 오답 모아보기
+            </button>
+          </div>
+        </div>
+
+        <!-- 우측 문항 빠른 이동 팔레트 (1~35) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm sticky top-20 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-sm font-extrabold text-slate-900">🔢 문항 번호 바로가기</h3>
+            <span id="palette-progress-text" class="text-xs font-bold text-indigo-600">0 / 35 풀이</span>
+          </div>
+
+          <div id="question-palette-grid" class="grid grid-cols-5 sm:grid-cols-7 lg:grid-cols-5 gap-2">
+            <!-- JS로 1~35번 버튼 생성 -->
+          </div>
+
+          <!-- 범례 -->
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+              <span>미풀이</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-indigo-100 border border-indigo-400 inline-block"></span>
+              <span>선택/입력 완료</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>정답 확인됨</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+              <span>오답 확인됨</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            * 보라색 테두리는 <strong>[복수정답]</strong> 문항, 31~35번은 <strong>단답식</strong> 문항입니다.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 토스트 알림 -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 핵심 암기장 데이터 (44개 카드: 설명을 보고 용어를 떠올리는 구조)
+    // =========================================================================
+    const STUDY_CARDS = [
+      // --- 9장. 동기와 정서 (9개) ---
+      {
+        id: '9-1', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '생리적 욕구(결핍)가 각성된 긴장 상태(추동)를 유발하고, 이를 줄이는 행동을 통해 신체의 내적 균형 상태인 항상성(homeostasis)을 유지하려는 동기 이론.',
+        hint: '배고픔·목마름 같은 생리적 결핍과 내적 균형 유지 원리',
+        term: '추동감소이론 (항상성)',
+        enTerm: 'Drive-Reduction Theory & Homeostasis',
+        accepted: ['추동감소이론', '항상성', '추동감소이론항상성', 'drivereductiontheory', 'homeostasis'],
+        tip: '욕구(결핍) → 추동(긴장) → 추동 감소 행동 → 항상성 회복의 순서를 기억하세요.'
+      },
+      {
+        id: '9-2', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '적정 수준의 각성을 유지하려는 동기에서 도출된 법칙으로, 쉬운 과제는 높은 각성 수준에서, 어렵고 복잡한 과제는 비교적 낮은 각성 수준에서 최적의 수행이 나타난다는 원리.',
+        hint: '각성 수준과 과제 수행 효율 간의 역U자 곡선 관계',
+        term: '여키스-도슨 법칙 (각성이론)',
+        enTerm: 'Yerkes-Dodson Law (Arousal Theory)',
+        accepted: ['여키스도슨법칙', '여키스-도슨법칙', '각성이론', 'yerkesdodsonlaw'],
+        tip: '과제 난이도에 따라 최적 각성 수준이 달라진다는 점이 핵심 출제 포인트입니다.'
+      },
+      {
+        id: '9-3', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '인간의 동기를 피라미드 형태의 5단계로 설명한 이론으로, 생리적 욕구 → 안전 욕구 → 소속 및 애정 욕구 → 존중 욕구가 차례로 충족되어야 최상위 성장 욕구로 나아갈 수 있다고 본다.',
+        hint: '인본주의 심리학자가 제시한 5단계 동기 위계 모델',
+        term: '매슬로우의 욕구위계이론 (자아실현 욕구)',
+        enTerm: "Maslow's Hierarchy of Needs",
+        accepted: ['욕구위계이론', '매슬로우의욕구위계이론', '자아실현욕구', 'hierarchyofneeds'],
+        tip: '아래 4단계는 결핍 욕구, 최상위 단계는 자아실현 욕구(성장 욕구)입니다.'
+      },
+      {
+        id: '9-4', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '원래 활동 자체의 즐거움(내재적 동기) 때문에 자발적으로 하던 행동에 돈이나 상 같은 외재적 보상을 제공했을 때, 오히려 내재적 동기가 감소하는 현상.',
+        hint: '외적 보상이 내적 흥미를 깎아먹는 현상',
+        term: '과잉정당화 효과',
+        enTerm: 'Overjustification Effect',
+        accepted: ['과잉정당화효과', 'overjustificationeffect'],
+        tip: '보상이 중단되면 원래 좋아하던 행동조차 하지 않게 될 수 있습니다.'
+      },
+      {
+        id: '9-5', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '시상하부에서 섭식을 조절하는 두 부위. 전자를 자극하면 배고픔을 느껴 음식을 먹고 손상되면 굶어 죽으며, 후자를 자극하면 먹는 것을 멈추고 손상되면 과식과 비만을 초래한다.',
+        hint: '배고픔 중추(LH) vs 포만 중추(VMH)',
+        term: '외측 시상하부(LH) / 복내측 시상하부(VMH)',
+        enTerm: 'Lateral Hypothalamus & Ventromedial Hypothalamus',
+        accepted: ['외측시상하부', '복내측시상하부', '시상하부', 'lh', 'vmh'],
+        tip: '외측(LH)=배고픔 유발, 복내측(VMH)=포만감/섭식 억제! 반대로 헷갈리지 마세요.'
+      },
+      {
+        id: '9-6', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '식욕을 조절하는 대표적 두 호르몬. 전자는 빈속일 때 위에서 분비되어 배고픔을 촉진하고, 후자는 지방세포에서 분비되어 시상하부에 포만 신호를 보내 식욕을 억제한다.',
+        hint: '위에서 나오는 배고픔 호르몬 vs 지방세포에서 나오는 식욕억제 호르몬',
+        term: '그렐린(Ghrelin) / 렙틴(Leptin)',
+        enTerm: 'Ghrelin & Leptin',
+        accepted: ['그렐린', '렙틴', '그렐린렙틴', 'ghrelin', 'leptin'],
+        tip: '그렐린(위→배고픔 촉진), 렙틴(지방세포→식욕 억제), 오렉신(시상하부→배고픔 유발)을 구분하세요.'
+      },
+      {
+        id: '9-7', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '정서 발생 순서에 관한 3대 고전 이론: ① 신체 반응이 먼저 일어나고 이를 지각해 정서를 느낌 ② 시상을 통해 신체 반응과 정서가 동시에 발생 ③ 생리적 각성과 인지적 명명(해석)의 결합으로 정서 발생.',
+        hint: '울기 때문에 슬프다(1) vs 동시 발생(2) vs 각성+인지적 해석(3)',
+        term: '제임스-랑게 / 캐논-바드 / 샤흐터-싱어 2요인 이론',
+        enTerm: 'James-Lange, Cannon-Bard, Schachter-Singer Theories',
+        accepted: ['제임스랑게이론', '캐논바드이론', '샤흐터싱어이론', '2요인이론'],
+        tip: '샤흐터-싱어 2요인 이론은 흔들다리 실험(각성의 오귀인)과 연결됩니다.'
+      },
+      {
+        id: '9-8', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '정서와 인지의 선후 논쟁: 전자는 자극에 대한 인지적 평가가 정서에 선행한다고 보며, 후자는 인지적 처리 없이 편도체 직행 경로를 통해 즉각적인 정서 반응이 먼저 일어날 수 있다고 본다.',
+        hint: '인지평가 우선(라자루스) vs 정서 반응 우선(자존스)',
+        term: '라자루스 인지평가 이론 / 자존스 정서우선론',
+        enTerm: 'Lazarus Appraisal Theory & Zajonc Primacy of Affect',
+        accepted: ['라자루스인지평가이론', '인지평가이론', '자존스정서우선론', '정서우선론'],
+        tip: '숲속에서 뱀 모양 나뭇가지를 보고 생각하기도 전에 먼저 깜짝 놀라는 것은 자존스의 정서우선론입니다.'
+      },
+      {
+        id: '9-9', chapter: '9', chapterLabel: '9장. 동기와 정서',
+        definition: '폴 에크만이 문화권과 무관하게 보편적인 얼굴 표정으로 나타난다고 밝힌 6가지 기본정서(기쁨, 슬픔, 분노, 공포, 혐오, 놀람)와, 얼굴 표정 자체가 실제 정서 경험에 영향을 미친다는 가설.',
+        hint: '보편적 6가지 표정 + 표정이 감정을 만든다는 가설',
+        term: '기본정서 6가지 / 안면피드백 가설',
+        enTerm: '6 Basic Emotions & Facial Feedback Hypothesis',
+        accepted: ['기본정서', '안면피드백가설', 'facialfeedbackhypothesis'],
+        tip: '입에 연필을 가로로 물고 웃는 표정을 지으면 만화가 더 재미있게 느껴집니다.'
+      },
+
+      // --- 10장. 성격 (8개) ---
+      {
+        id: '10-1', chapter: '10', chapterLabel: '10장. 성격',
+        definition: '프로이트 정신역동이론에서 성격을 구성하는 세 가지 심리적 구조. 각각 쾌락원리(본능적 욕구), 현실원리(중재자), 도덕원리(양심과 자아이상)에 따라 작동한다.',
+        hint: '쾌락원리 · 현실원리 · 도덕원리의 3원 구조',
+        term: '원초아(Id) · 자아(Ego) · 초자아(Superego)',
+        enTerm: 'Id, Ego, Superego',
+        accepted: ['원초아자아초자아', '원초아', '자아', '초자아', 'idegosuperego'],
+        tip: '자아(Ego)는 원초아의 충동과 초자아의 도덕적 요구를 현실에 맞게 조율합니다.'
+      },
+      {
+        id: '10-2', chapter: '10', chapterLabel: '10장. 성격',
+        definition: '자아가 불안을 줄이기 위해 무의식적으로 사용하는 심리적 전략. 자신이 받아들이기 힘든 충동이나 결점을 남 탓으로 돌리는 것(투사), 그럴듯한 핑계를 대는 것(합리화), 정반대 행동을 하는 것(반동형성), 사회적으로 가치 있는 활동으로 전환하는 것(승화) 등이 있다.',
+        hint: '자아의 무의식적 불안 회피 전략 (투사, 합리화, 반동형성, 승화 등)',
+        term: '방어기제',
+        enTerm: 'Defense Mechanisms',
+        accepted: ['방어기제', 'defensemechanisms'],
+        tip: '모든 방어기제의 기초는 억압(repression)이며, 가장 성숙하고 건강한 방어기제는 승화(sublimation)입니다.'
+      },
+      {
+        id: '10-3', chapter: '10', chapterLabel: '10장. 성격',
+        definition: '프로이트의 심리성적 발달단계(구강기→항문기→남근기→잠복기→생식기) 중 3~6세경에 해당하며, 이성 부모에 대한 애착과 동성 부모에 대한 경쟁심(오이디푸스 콤플렉스)을 겪고 동일시를 통해 초자아가 형성되는 시기.',
+        hint: '3~6세, 오이디푸스 콤플렉스와 초자아 형성 단계',
+        term: '남근기 (오이디푸스 콤플렉스)',
+        enTerm: 'Phallic Stage (Oedipus Complex)',
+        accepted: ['남근기', '오이디푸스콤플렉스', 'phallicstage'],
+        tip: '항문기(배변훈련)가 아니라 남근기(3~6세)에 초자아가 형성된다는 점에 주의하세요.'
+      },
+      {
+        id: '10-4', chapter: '10', chapterLabel: '10장. 성격',
+        definition: '인본주의 심리학자 칼 로저스가 강조한 개념으로, 상대방의 행동이나 조건에 상관없이 그 사람 자체를 있는 그대로 수용하고 존중하는 태도. 진솔성, 공감적 이해와 함께 인간 성장의 핵심 촉진 조건이다.',
+        hint: '로저스 인간중심접근의 3대 핵심 조건 중 하나',
+        term: '무조건적 긍정적 존중',
+        enTerm: 'Unconditional Positive Regard',
+        accepted: ['무조건적긍정적존중', 'unconditionalpositiveregard'],
+        tip: '타인의 조건부 가치(conditions of worth)가 많을수록 현실적 자기와 이상적 자기의 괴리가 커집니다.'
+      },
+      {
+        id: '10-5', chapter: '10', chapterLabel: '10장. 성격',
+        definition: '현대 특질이론을 대표하는 5요인 모델(OCEAN)의 다섯 가지 성격 차원: 개방성(Openness), 성실성(Conscientiousness), 외향성(Extraversion), 우호성(Agreeableness), 신경증(Neuroticism).',
+        hint: 'OCEAN 약자로 외우는 5가지 핵심 성격 특질 모델',
+        term: 'Big 5 (성격의 5요인 모델)',
+        enTerm: 'Big Five Personality Traits (OCEAN)',
+        accepted: ['big5', '빅파이브', '5요인모델', '성격의5요인모델', 'ocean'],
+        tip: '학업 성취 및 직무 수행을 가장 일관되게 잘 예측하는 요인은 성실성(Conscientiousness)입니다.'
+      },
+      {
+        id: '10-6', chapter: '10', chapterLabel: '10장. 성격',
+        definition: '사회인지 이론가 반두라(Bandura)가 제시한 개념으로, 개인의 행동(Behavior), 개인적·인지적 요인(Person), 그리고 외부 환경(Environment)이 일방적이 아니라 서로 순환적으로 영향을 주고받으며 성격을 형성한다는 원리.',
+        hint: '행동 · 개인(인지) · 환경의 삼각 상호작용 모델',
+        term: '상호결정론',
+        enTerm: 'Reciprocal Determinism',
+        accepted: ['상호결정론', 'reciprocaldeterminism'],
+        tip: '환경이 인간을 일방적으로 결정한다는 급진적 행동주의와 구별됩니다.'
+      },
+      {
+        id: '10-7', chapter: '10', chapterLabel: '10장. 성격',
+        definition: '반두라가 제시한 개념으로, 특정 상황이나 과제를 성공적으로 수행하여 원하는 결과를 만들어낼 수 있다는 자신의 능력과 유능감에 대한 믿음.',
+        hint: '특정 과제를 잘 해낼 수 있다는 스스로의 유능감 신념',
+        term: '자기효능감',
+        enTerm: 'Self-Efficacy',
+        accepted: ['자기효능감', 'selfefficacy'],
+        tip: '전반적인 자기 가치감인 자존감(self-esteem)과 달리, 특정 과제에 대한 수행 자신감을 뜻합니다.'
+      },
+      {
+        id: '10-8', chapter: '10', chapterLabel: '10장. 성격',
+        definition: '성격평가 방법의 두 갈래. 전자는 잉크반점(로르샤흐)이나 모호한 그림(TAT)을 제시해 무의식적 갈등을 탐색하고, 후자는 MMPI-2나 NEO-PI-R처럼 표준화된 문항에 자기보고식으로 응답하여 신뢰도가 높다.',
+        hint: '로르샤흐·TAT(모호한 자극) vs MMPI-2·NEO-PI-R(표준화 문항)',
+        term: '투사적 검사 vs 객관적 검사',
+        enTerm: 'Projective Tests vs Objective Tests',
+        accepted: ['투사적검사', '객관적검사', '투사적검사객관적검사', 'projectivetests', 'objectivetests'],
+        tip: '객관적 검사는 채점이 객관적이지만 수검자의 반응 왜곡(사회적 바람직성 편향) 가능성이 있습니다.'
+      },
+
+      // --- 11장. 사회행동 (11개) ---
+      {
+        id: '11-1', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '타인의 행동을 해석하고 원인을 추론할 때, 상황적·외부적 요인의 영향력은 과소평가하고 그 사람의 내적 성향이나 성격 탓으로 과대평가하여 귀인하는 경향.',
+        hint: '남의 행동을 볼 때 상황보다 성격 탓으로 돌리는 대표적 귀인 오류',
+        term: '기본적 귀인 오류',
+        enTerm: 'Fundamental Attribution Error',
+        accepted: ['기본적귀인오류', 'fundamentalattributionerror'],
+        tip: '집단주의 문화보다 개인의 자율성을 중시하는 서구 개인주의 문화에서 더 강하게 나타납니다.'
+      },
+      {
+        id: '11-2', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '행동의 원인을 설명할 때 자신의 행동(예: 지각, 실수)은 외부 상황 탓으로 돌리면서, 타인의 동일한 행동은 내적 성향이나 성격 탓으로 귀인하는 이중 잣대 편향.',
+        hint: '내가 하면 상황 탓, 남이 하면 성격 탓',
+        term: '행위자-관찰자 편향',
+        enTerm: 'Actor-Observer Bias',
+        accepted: ['행위자관찰자편향', '행위자-관찰자편향', 'actorobserverbias'],
+        tip: '행위자는 주변 상황을 더 잘 인식하고, 관찰자는 행위자 자체에 초점을 맞추기 때문에 발생합니다.'
+      },
+      {
+        id: '11-3', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '자존감을 보호하고 높이기 위해, 시험 합격이나 성공은 자신의 능력과 노력 덕분(내부귀인)으로 돌리고, 실패나 부진은 시험 문제나 운 같은 외부 탓(외부귀인)으로 돌리는 편향.',
+        hint: '잘되면 내 탓, 못되면 조상/상황 탓',
+        term: '자기고양 편향',
+        enTerm: 'Self-Serving Bias',
+        accepted: ['자기고양편향', 'selfservingbias'],
+        tip: '성공=내부귀인, 실패=외부귀인 공식으로 기억하면 쉽습니다.'
+      },
+      {
+        id: '11-4', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '레온 페스팅거(Festinger)가 제시한 이론으로, 자신의 신념(태도)과 실제 행동이 서로 불일치할 때 심리적 불편감과 긴장이 발생하며, 이를 줄이기 위해 태도를 바꾸는 현상.',
+        hint: '$1 vs $20 거짓말 실험, 불충분한 정당화 효과',
+        term: '인지부조화 (인지부조화 이론)',
+        enTerm: 'Cognitive Dissonance Theory',
+        accepted: ['인지부조화', '인지부조화이론', 'cognitivedissonance'],
+        tip: '보상이 적을수록($1) 행동을 합리화하기 위해 내적 태도를 더 크게 바꿉니다.'
+      },
+      {
+        id: '11-5', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '설득 메시지가 태도를 변화시키는 두 가지 처리 경로 모델. 전자는 메시지의 논리적 근거와 주장의 질을 심층 분석해 지속적 태도 변화를 이끌고, 후자는 모델의 매력·유명세·분위기 등 피상적 단서에 의존해 일시적 변화를 이끈다.',
+        hint: 'ELM 모델의 두 가지 설득 경로 (논리 분석 vs 피상적 단서)',
+        term: '정교화 가능성 모델 (중심경로 / 주변경로)',
+        enTerm: 'Elaboration Likelihood Model (Central vs Peripheral Route)',
+        accepted: ['정교화가능성모델', '중심경로', '주변경로', 'elm'],
+        tip: '수용자의 동기와 인지적 능력이 높을 때 중심경로가 작동합니다.'
+      },
+      {
+        id: '11-6', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '단계적 요청을 활용한 두 가지 설득 기법. 전자는 작은 요청을 먼저 수락하게 한 뒤 본래의 큰 요청을 하는 기법이고, 후자는 무리한 큰 요청을 먼저 제시해 거절하게 한 뒤 원래 원하던 작은 요청을 하는 기법이다.',
+        hint: '작은 요청 → 큰 요청 vs 큰 요청 거절 → 작은 요청',
+        term: '문전 걸치기 기법 / 면전 문닫기 기법',
+        enTerm: 'Foot-in-the-door vs Door-in-the-face Technique',
+        accepted: ['문전걸치기', '문전걸치기기법', '면전문닫기', '면전문닫기기법', 'footinthedoor', 'doorinthedface'],
+        tip: '문전 걸치기는 일관성 원리, 면전 문닫기는 상호성(양보) 원리를 이용합니다.'
+      },
+      {
+        id: '11-7', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '솔로몬 애쉬(Asch)가 표준 선분과 길이가 같은 비교 선분을 고르게 한 실험에서, 앞선 참가자(사쿠라)들이 모두 명백한 오답을 말하자 피험자 역시 집단 압력에 굴복해 오답에 맞춘 현상.',
+        hint: '규범적 사회영향과 정보적 사회영향에 의한 집단 일치 행동',
+        term: '동조 (애쉬의 선분 동조 실험)',
+        enTerm: 'Conformity (Asch Line Experiment)',
+        accepted: ['동조', '애쉬동조실험', 'conformity'],
+        tip: '단 한 명의 동조자(지지자)만 있어도 동조율은 급격히 감소합니다.'
+      },
+      {
+        id: '11-8', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '스탠리 밀그램(Milgram)이 학습자 역할을 맡은 배우에게 오답 시 전기충격을 가하도록 지시한 실험에서, 실험자(권위자)의 명령이 있을 때 일반인의 약 65%가 치명적 최대 전압(450V)까지 누른 현상.',
+        hint: '권위자의 지시에 따른 행동 (450V 전기충격 실험)',
+        term: '복종 (밀그램의 복종 실험)',
+        enTerm: 'Obedience (Milgram Obedience Study)',
+        accepted: ['복종', '밀그램복종실험', 'obedience'],
+        tip: '애쉬는 "집단 압력에 대한 동조", 밀그램은 "권위자에 대한 복종"입니다.'
+      },
+      {
+        id: '11-9', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '집단 상황에서 나타나는 5가지 핵심 역학: ① 타인 존재 시 쉬운 과제 수행 향상·어려운 과제 저하 ② 집단 수행 시 개인 노력 감소 ③ 익명성으로 자기통제 약화 ④ 토론 후 초기 태도 극단화 ⑤ 만장일치 추구로 비판적 사고 억압.',
+        hint: '집단 속 개인의 행동 변화 5종 세트',
+        term: '사회적 촉진 · 사회적 태만 · 몰개성화 · 집단극화 · 집단사고',
+        enTerm: 'Social Facilitation, Loafing, Deindividuation, Polarization, Groupthink',
+        accepted: ['사회적촉진', '사회적태만', '몰개성화', '집단극화', '집단사고'],
+        tip: '사회적 촉진은 쉬운 과제만 향상되고 어려운 과제는 오히려 수행이 떨어집니다!'
+      },
+      {
+        id: '11-10', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '위급한 상황에 처한 사람을 목격했을 때, 주변에 다른 목격자가 많을수록 오히려 개인이 도움 행동을 할 확률이 줄어드는 현상과 그 핵심 심리적 원인(달리-라타네 실험).',
+        hint: '키티 제노비스 사건에서 비롯된 친사회적 행동 연구',
+        term: '방관자 효과 (책임감 분산)',
+        enTerm: 'Bystander Effect (Diffusion of Responsibility)',
+        accepted: ['방관자효과', '책임감분산', 'bystandereffect'],
+        tip: '책임감 분산과 다원적 무지(다른 사람들도 가만히 있으니 위급하지 않다고 해석)가 원인입니다.'
+      },
+      {
+        id: '11-11', chapter: '11', chapterLabel: '11장. 사회행동',
+        definition: '로버트 스턴버그(Sternberg)가 사랑을 친밀감(Intimacy), 열정(Passion), 헌신(Commitment)의 세 가지 요소로 설명한 이론. 이 세 요소가 모두 결합될 때 완전한 사랑(Consummate love)이 된다.',
+        hint: '친밀감 + 열정 + 헌신의 세 꼭짓점 이론',
+        term: '스턴버그의 사랑의 삼각형 이론',
+        enTerm: "Sternberg's Triangular Theory of Love",
+        accepted: ['사랑의삼각형이론', '스턴버그의사랑의삼각형이론', 'triangulartheoryoflove'],
+        tip: '친밀감만 있으면 호감, 열정만 있으면 도취적 사랑, 헌신만 있으면 공허한 사랑입니다.'
+      },
+
+      // --- 12장. 심리장애와 치료 (6개) ---
+      {
+        id: '12-1', chapter: '12', chapterLabel: '12장. 심리장애와 치료',
+        definition: '이상행동을 판별하는 핵심 기준(4D): ① 개인이 느끼는 주관적 불편감과 고통(Distress) ② 통계적 평균 및 사회문화적 규범으로부터의 일탈(Deviation) ③ 직업적·사회적 기능의 현저한 역기능과 손상(Dysfunction/Disability).',
+        hint: 'Distress · Deviation · Dysfunction/Disability',
+        term: '이상행동의 판별 기준 (4D)',
+        enTerm: 'Criteria for Abnormal Behavior (Distress, Deviation, Dysfunction)',
+        accepted: ['이상행동기준', '이상행동의판별기준', '4d', 'distressdeviationdysfunction'],
+        tip: '어느 한 가지 기준만으로는 완벽하지 않으므로 여러 기준을 종합하여 판단합니다.'
+      },
+      {
+        id: '12-2', chapter: '12', chapterLabel: '12장. 심리장애와 치료',
+        definition: '미국정신의학회(APA)가 발간한 정신장애 진단 및 통계 편람 최신판으로, 22개 범주와 350개 이상의 하위장애를 포함하며 범주적 분류와 차원적 분류를 혼합하여 사용한다.',
+        hint: '정신장애 진단의 국제적 표준 매뉴얼 (2022년 개정)',
+        term: 'DSM-5-TR',
+        enTerm: 'Diagnostic and Statistical Manual of Mental Disorders, 5th Ed., Text Revision',
+        accepted: ['dsm5tr', 'dsm-5-tr', 'dsm5', 'dsm-5'],
+        tip: '전문가 간 의사소통 촉진이라는 장점과 진단명으로 인한 낙인/오명 위험이라는 비판을 동시에 받습니다.'
+      },
+      {
+        id: '12-3', chapter: '12', chapterLabel: '12장. 심리장애와 치료',
+        definition: '현실검증력의 현저한 손상을 특징으로 하며, 망상(비현실적 고정된 믿음), 환각(주로 환청), 와해된 언어와 행동, 음성 증상(정서적 둔마·무의욕증) 등을 보이는 정신병적 장애 범주.',
+        hint: '망상·환각·와해된 사고를 특징으로 하는 장애 (다중인격과 구별!)',
+        term: '조현병 스펙트럼 장애',
+        enTerm: 'Schizophrenia Spectrum Disorders',
+        accepted: ['조현병', '조현병스펙트럼', '조현병스펙트럼장애', 'schizophrenia'],
+        tip: '다중인격은 해리장애(해리성 정체성장애)이며, 조현병과는 전혀 다른 장애입니다.'
+      },
+      {
+        id: '12-4', chapter: '12', chapterLabel: '12장. 심리장애와 치료',
+        definition: '비정상적으로 고양되고 과대하거나 과민한 기분 및 에너지 증가가 나타나는 장애 범주. 적어도 1회 이상의 명확한 조증 삽화가 필수적이면 제1형, 경조증 삽화와 주요우울 삽화가 함께 나타나면 제2형으로 구분한다.',
+        hint: '조증(제1형) vs 경조증+주요우울(제2형)',
+        term: '양극성 장애 (제1형 · 제2형)',
+        enTerm: 'Bipolar Disorder (Bipolar I & Bipolar II)',
+        accepted: ['양극성장애', '양극성장애제1형제2형', '제1형양극성장애', 'bipolardisorder'],
+        tip: '제1형 양극성 장애 진단에는 주요우울 삽화 없이 조증 삽화만 있어도 충분합니다.'
+      },
+      {
+        id: '12-5', chapter: '12', chapterLabel: '12장. 심리장애와 치료',
+        definition: '성격장애의 세 가지 군집 분류: ① A군(기이하고 괴짜 같은 행동: 편집성·조현성·조현형) ② B군(극적이고 정서적·변덕스러운 행동: 반사회성·경계선·연극성·자기애성) ③ C군(불안하고 두려움이 많은 행동: 회피성·의존성·강박성).',
+        hint: '기이함(A군) · 극적/정서적(B군) · 불안/두려움(C군)',
+        term: '성격장애 A · B · C군',
+        enTerm: 'Personality Disorders Clusters A, B, C',
+        accepted: ['성격장애', '성격장애abc군', 'abc군', 'personalitydisorders'],
+        tip: '자기상과 기분이 극도로 불안정하고 버림받음을 두려워하는 경계선 성격장애는 B군입니다.'
+      },
+      {
+        id: '12-6', chapter: '12', chapterLabel: '12장. 심리장애와 치료',
+        definition: '이상한 나라의 앨리스에서 유래한 심리치료 효과 연구의 결론으로, 서로 다른 심리치료 학파 간 치료 효과의 차이는 크지 않으며 특정 기법 자체보다 치료자와의 공감적·신뢰적 관계(공통요인)가 더 중요함을 시사한다.',
+        hint: '"모두가 이겼으니 모두가 상을 받아야 한다"는 심리치료 메타분석 결론',
+        term: '도도새의 판결',
+        enTerm: 'Dodo Bird Verdict',
+        accepted: ['도도새의판결', '도도새판결', 'dodobirdverdict'],
+        tip: '증거기반 실행(EBP)은 최선의 연구 증거, 임상 전문성, 환자의 가치관·선호라는 세 기둥의 통합입니다.'
+      },
+
+      // --- 13장. 스트레스와 건강 (9개) ---
+      {
+        id: '13-1', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '선택 상황에서의 세 가지 갈등 유형: ① 두 가지 매력적 목표 중 택일(스트레스 최소) ② 두 가지 부정적 대안 중 택일(회피·지연) ③ 한 대상이 긍정적·부정적 속성을 동시에 지녀 끌리면서도 피하고 싶은 갈등.',
+        hint: '긍정 vs 긍정 / 부정 vs 부정 / 한 대상의 양면성',
+        term: '접근-접근 / 회피-회피 / 접근-회피 갈등',
+        enTerm: 'Approach-Approach, Avoidance-Avoidance, Approach-Avoidance Conflicts',
+        accepted: ['접근접근갈등', '회피회피갈등', '접근회피갈등', '갈등유형'],
+        tip: '사회재적응평정척도(SRRS)에서 생활사건 스트레스 1위(100점)는 배우자의 사망입니다.'
+      },
+      {
+        id: '13-2', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '스트레스를 받을 때 시상하부 → 뇌하수체(ACTH 분비)를 거쳐 부신피질에서 분비되는 대표적인 스트레스 호르몬. 혈당을 높여 에너지를 공급하지만, 만성적으로 분비되면 면역체계를 억제한다.',
+        hint: 'HPA 축을 통해 부신피질에서 분비되는 스트레스 호르몬',
+        term: '코르티솔',
+        enTerm: 'Cortisol',
+        accepted: ['코르티솔', 'cortisol'],
+        tip: '급성 스트레스에서는 교감신경의 에피네프린/노르에피네프린이, 지속적 스트레스에서는 부신피질의 코르티솔이 핵심입니다.'
+      },
+      {
+        id: '13-3', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '한스 셀리에(Hans Selye)가 제시한 개념으로, 지속적인 스트레스원에 직면할 때 신체가 [1단계 경고반응(Alarm) → 2단계 저항(Resistance) → 3단계 소진(Exhaustion)]의 보편적 생리 과정을 거쳐 반응하는 현상.',
+        hint: '경고 → 저항 → 소진의 3단계 스트레스 생리 반응 모델',
+        term: '일반적응증후군 (GAS)',
+        enTerm: 'General Adaptation Syndrome (GAS)',
+        accepted: ['일반적응증후군', 'gas', 'generaladaptationsyndrome'],
+        tip: '3단계 소진기에 이르면 신체 자원이 고갈되어 각종 질병과 심신 탈진에 취약해집니다.'
+      },
+      {
+        id: '13-4', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '개인의 심리적 사고·감정·스트레스가 신경계와 내분비계를 거쳐 신체 면역체계(B림프구, T림프구, 대식세포, NK세포)의 기능에 어떻게 영향을 미치는지 연구하는 학제간 분야.',
+        hint: '심리(Psycho) + 신경(Neuro) + 면역학(Immunology)',
+        term: '심리신경면역학 (PNI)',
+        enTerm: 'Psychoneuroimmunology (PNI)',
+        accepted: ['심리신경면역학', 'pni', 'psychoneuroimmunology'],
+        tip: '스트레스는 바이러스나 암을 직접 만들지는 않지만, 면역세포 활동을 억제해 발병 취약성을 높입니다.'
+      },
+      {
+        id: '13-5', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '프리드먼과 로젠먼이 명명한 성격 유형으로, 경쟁적이고 성취지향적이며 시간 조급증이 심하고 쉽게 분노와 적대감을 표출하여 관상성 심장병 발병 위험이 현저히 높은 성격.',
+        hint: '조급함·경쟁심·적대감 → 관상성 심장병 위험 증가',
+        term: 'A유형 성격',
+        enTerm: 'Type A Personality',
+        accepted: ['a유형성격', 'a형성격', 'typeapersonality'],
+        tip: 'A유형 성격의 여러 특성 중 심장병을 가장 강력하게 예측하는 독성 요소는 분노와 적대감(hostility)입니다.'
+      },
+      {
+        id: '13-6', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '스트레스 대처의 두 가지 방식. 전자는 스트레스 유발 상황 자체를 직접 변경하려 노력하는 방식(통제 가능한 상황에 적합)이고, 후자는 정서적 고통을 완화·재평가하는 방식(통제 불가능한 상황에 적합)이다.',
+        hint: '통제 가능할 때 쓰는 대처 vs 통제 불가능할 때 쓰는 대처',
+        term: '문제 중심 대처 vs 정서 중심 대처',
+        enTerm: 'Problem-Focused Coping vs Emotion-Focused Coping',
+        accepted: ['문제중심대처', '정서중심대처', '문제중심대처정서중심대처'],
+        tip: '두 방식 중 무조건 우월한 것은 없으며 상황의 통제 가능성에 맞춰 유연하게 사용하는 것이 최선입니다.'
+      },
+      {
+        id: '13-7', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '마틴 셀리그만의 개 실험에서 유래한 개념으로, 피할 수 없는 통제 불가능한 부정적 사건을 반복적으로 경험한 후에는 이후 스스로 상황을 바꿀 수 있는 탈출구가 생겨도 대처를 포기해 버리는 현상.',
+        hint: '통제 불능의 반복 경험 후 포기하는 심리 상태 (우울증과 연관)',
+        term: '학습된 무기력',
+        enTerm: 'Learned Helplessness',
+        accepted: ['학습된무기력', 'learnedhelplessness'],
+        tip: '내적·안정적·전반적 귀인 양식을 가진 사람이 학습된 무기력에 빠지기 쉽습니다.'
+      },
+      {
+        id: '13-8', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '배리 슈워츠가 제시한 개념으로, 현대 사회에서 선택의 자유와 선택지가 지나치게 많아질 때 오히려 정보 과부하, 결정 마비, 선택 후 후회와 불행을 느끼게 되는 역설적 현상.',
+        hint: '선택지가 너무 많아서 오히려 불행해지는 역설',
+        term: '선택의 독재 (선택의 역설)',
+        enTerm: 'Tyranny of Choice (Paradox of Choice)',
+        accepted: ['선택의독재', '선택의역설', 'tyrannyofchoice', 'paradoxofchoice'],
+        tip: '적절한 통제감과 선택권은 건강에 유익하지만, 과도한 선택지는 스트레스를 유발합니다.'
+      },
+      {
+        id: '13-9', chapter: '13', chapterLabel: '13장. 스트레스와 건강',
+        definition: '존 카밧진(Kabat-Zinn)이 임상 현장에 도입한 개념으로, 과거의 후회나 미래의 불안에서 벗어나 지금 이 순간(현재)의 신체 감각과 생각·감정에 어떠한 판단도 내리지 않고 있는 그대로 주의를 기울이는 연습.',
+        hint: '현재 순간에 대한 비판단적 알아차림 (MBSR 명상)',
+        term: '마음챙김',
+        enTerm: 'Mindfulness',
+        accepted: ['마음챙김', 'mindfulness'],
+        tip: '불안, 우울, 만성 통증 및 스트레스 감소에 탁월한 효과가 검증되었습니다.'
+      },
+
+      // --- 14장. 긍정심리학과 행복한 삶 (4개) ---
+      {
+        id: '14-1', chapter: '14', chapterLabel: '14장. 긍정심리학과 행복한 삶',
+        definition: '긍정심리학의 창시자 셀리그만이 제시한 웰빙(번영)의 5가지 핵심 구성요소 모델: 긍정적 정서(Positive emotion), 몰입(Engagement), 관계(Relationship), 의미(Meaning), 성취(Accomplishment).',
+        hint: '웰빙을 구성하는 5가지 영문 머릿글자 모델',
+        term: 'PERMA 모델',
+        enTerm: 'PERMA Model (Well-being Theory)',
+        accepted: ['perma', 'perma모델', '페르마모델'],
+        tip: 'A는 물질적 부(Affluence)가 아니라 성취(Accomplishment)를 뜻합니다.'
+      },
+      {
+        id: '14-2', chapter: '14', chapterLabel: '14장. 긍정심리학과 행복한 삶',
+        definition: '칙센트미하이가 제시한概念으로, 개인의 기술(skill)과 과제의 도전(challenge)이 모두 높고 최적의 균형을 이룰 때 시간 감각과 자의식이 사라지며 활동 자체에 완전히 빠져드는 상태. 반면 도전 없이 TV·숏폼 등 수동적 감각 자극에만 빠지는 것은 유사몰입(junk flow)이라 한다.',
+        hint: '기술(Skill)과 도전(Challenge)의 최적 균형에서 오는 최적 경험',
+        term: '몰입 (Flow) vs 유사몰입 (Junk Flow)',
+        enTerm: 'Flow vs Junk Flow',
+        accepted: ['몰입', '유사몰입', '몰입유사몰입', 'flow', 'junkflow'],
+        tip: '도전이 너무 높으면 불안, 기술이 너무 높으면 지루함을 느끼며, 둘 다 높고 균형 잡힐 때 몰입이 일어납니다.'
+      },
+      {
+        id: '14-3', chapter: '14', chapterLabel: '14장. 긍정심리학과 행복한 삶',
+        definition: '매슬로우가 구분한 두 가지 특수 긍정 경험. 전자는 의도치 않게 갑자기 찾아오는 순간적이고 강렬한 황홀경·경외감이며, 후자는 강도는 덜하지만 지속 기간이 길고 의도적으로 유도할 수 있는 평온하고 지혜로운 깨달음의 상태이다.',
+        hint: '순간적·강렬한 황홀경 vs 지속적·평온한 깨달음',
+        term: '절정경험 vs 고원경험',
+        enTerm: 'Peak Experience vs Plateau Experience',
+        accepted: ['절정경험', '고원경험', '절정경험고원경험', 'peakexperience', 'plateauexperience'],
+        tip: '나이가 들면서 순간적 절정경험은 줄어들고 지혜로운 고원경험은 증가하는 경향이 있습니다.'
+      },
+      {
+        id: '14-4', chapter: '14', chapterLabel: '14장. 긍정심리학과 행복한 삶',
+        definition: '행복 연구에서 밝혀진 만성적 행복 수준 결정 비율 모델: 약 50%는 유전적 기질에 의한 고정점(set point), 약 40%는 감사하기·친절 베풀기 같은 의도적 활동, 약 10%만이 소득·학력·외모 같은 환경적 요인에 의해 결정된다.',
+        hint: '50%(유전 고정점) + 40%(의도적 활동) + 10%(환경)',
+        term: '행복의 결정 요인 (고정점 · 의도적 활동 · 환경)',
+        enTerm: 'Happiness Pie (Set Point, Intentional Activity, Circumstances)',
+        accepted: ['행복의결정요인', '고정점', '의도적활동', 'setpoint'],
+        tip: '환경 조건(10%)보다 우리가 매일 선택하는 의도적 활동(40%)이 행복에 4배 더 큰 영향을 미칩니다.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. 자유 문제풀이 35문항 데이터
+    //    - 객관식 30문항 (단일정답 24문항[4지·5지 혼합] + 복수정답 6문항)
+    //    - 단답식 5문항 (31~35번)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      // --- [9장. 동기와 정서: 1~5번] (단일 4 + 복수정답 1) ---
+      {
+        id: 1, chapter: '9', type: 'single',
+        question: '동기 이론에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '추동감소이론에 따르면 생리적 욕구는 내적 균형 상태인 항상성을 회복하기 위한 긴장을 유발한다.',
+          '여키스-도슨 법칙에 따르면 과제 난이도가 높을수록 높은 각성 수준에서 최적의 수행이 나타난다.',
+          '매슬로우의 욕구위계이론에서 결핍 욕구가 어느 정도 충족되어야 자아실현 욕구로 나아갈 수 있다.',
+          '과잉정당화 효과는 원래 내재적으로 흥미를 느끼던 활동에 외적 보상을 제공할 때 내재적 동기가 저하되는 현상이다.'
+        ],
+        answer: [1],
+        explanation: '여키스-도슨 법칙에 따르면 쉬운 과제는 높은 각성 수준에서, 난이도가 높은 어려운 과제는 비교적 낮은 각성 수준에서 최적의 수행이 나타납니다.'
+      },
+      {
+        id: 2, chapter: '9', type: 'multi',
+        question: '[복수정답] 배고픔과 섭식 조절에 관여하는 뇌 부위 및 호르몬에 관한 설명으로 옳은 것을 모두 고르시오.',
+        options: [
+          '복내측 시상하부(VMH)가 손상되면 포만감을 느끼지 못해 과식과 비만을 초래한다.',
+          '외측 시상하부(LH)를 전기 자극하면 배고픔을 느껴 음식 섭취가 증가한다.',
+          '그렐린(ghrelin)은 지방세포에서 분비되어 식욕을 억제하는 호르몬이다.',
+          '렙틴(leptin)은 빈속일 때 위에서 분비되어 뇌에 배고픔 신호를 보낸다.',
+          '오렉신(orexin)은 시상하부에서 분비되어 배고픔을 유발하는 호르몬이다.'
+        ],
+        answer: [0, 1, 4],
+        explanation: '정답은 ①, ②, ⑤입니다. 그렐린(ghrelin)은 빈속일 때 위에서 분비되어 배고픔을 촉진하며, 렙틴(leptin)은 지방세포에서 분비되어 식욕을 억제합니다.'
+      },
+      {
+        id: 3, chapter: '9', type: 'single',
+        question: '정서 이론과 학자의 연결 및 설명이 옳은 것은?',
+        options: [
+          '제임스-랑게 이론: 자극을 지각하면 심장 박동 증가와 정서 경험이 시상을 통해 동시에 발생한다.',
+          '캐논-바드 이론: 슬프기 때문에 눈물이 나고, 두렵기 때문에 심장이 뛴다고 본다.',
+          '샤흐터-싱어 2요인 이론: 정서를 경험하려면 생리적 각성과 그 각성에 대한 인지적 해석이 모두 필요하다.',
+          '라자루스 인지평가 이론: 정서 반응은 어떠한 인지적 평가 과정도 거치지 않고 편도체를 통해 즉각 일어난다.',
+          '자존스 정서우선론: 사건에 대한 의식적 가치 평가가 선행되어야만 정서와 생리 반응이 뒤따른다.'
+        ],
+        answer: [2],
+        explanation: '샤흐터-싱어의 2요인 이론은 생리적 각성과 인지적 명명(해석)의 결합으로 정서가 발생한다고 봅니다. ①은 캐논-바드, ②는 제임스-랑게, ④는 자존스, ⑤는 라자루스에 대한 설명입니다.'
+      },
+      {
+        id: 4, chapter: '9', type: 'single',
+        question: '폴 에크만(Paul Ekman)이 문화권과 무관하게 보편적인 얼굴 표정으로 나타난다고 제시한 6가지 기본정서에 해당하지 않는 것은?',
+        options: [
+          '기쁨',
+          '분노',
+          '혐오',
+          '수치심'
+        ],
+        answer: [3],
+        explanation: '에크만의 6가지 기본정서는 기쁨, 슬픔, 분노, 공포, 혐오, 놀람입니다. 수치심이나 자부심은 사회적 맥락이 필요한 이차적 정서입니다.'
+      },
+      {
+        id: 5, chapter: '9', type: 'single',
+        question: '안면피드백 가설(Facial Feedback Hypothesis)에 관한 설명으로 가장 적절한 것은?',
+        options: [
+          '타인의 얼굴 표정을 모방하면 거울뉴런이 억제되어 공감 능력이 사라진다.',
+          '얼굴 근육의 표정 변화 자체가 뇌에 신호를 보내 실제 정서 경험에 영향을 미친다.',
+          '기본정서의 얼굴 표정은 문화권마다 완전히 학습되어 보편성이 존재하지 않는다.',
+          '정서 경험은 오직 대뇌피질의 논리적 추론이 끝난 뒤에만 얼굴에 드러난다.'
+        ],
+        answer: [1],
+        explanation: '안면피드백 가설은 웃는 표정이나 찡그린 표정 등 얼굴 근육의 움직임이 실제 정서 감정에 피드백을 주어 해당 정서를 강화한다는 이론입니다.'
+      },
+
+      // --- [10장. 성격: 6~10번] (단일 4 + 복수정답 1) ---
+      {
+        id: 6, chapter: '10', type: 'single',
+        question: '프로이트(Freud)의 정신역동이론에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '원초아(Id)는 즉각적인 욕구 충족을 추구하는 쾌락원리에 따라 작동한다.',
+          '자아(Ego)는 현실원리에 입각하여 원초아와 초자아의 요구를 중재한다.',
+          '방어기제 중 투사는 자신이 받아들이기 힘든 충동이나 감정을 타인의 것으로 돌리는 것이다.',
+          '심리성적 발달단계 중 오이디푸스 콤플렉스가 나타나고 초자아가 형성되는 시기는 항문기이다.'
+        ],
+        answer: [3],
+        explanation: '오이디푸스 콤플렉스와 동일시를 통한 초자아(Superego)의 형성은 3~6세경인 남근기(Phallic stage)에 나타납니다.'
+      },
+      {
+        id: 7, chapter: '10', type: 'single',
+        question: '성격의 5요인 모델(Big Five) 중 다음 설명에 해당하는 특질은?\n"목표 지향적이며 자기 통제력이 높고, 계획적·조직적이며 규칙과 의무를 성실히 준수하는 경향성"',
+        options: [
+          '개방성(Openness)',
+          '성실성(Conscientiousness)',
+          '우호성(Agreeableness)',
+          '신경증(Neuroticism)'
+        ],
+        answer: [1],
+        explanation: '계획적·조직적이며 자기통제력과 책임감이 높은 특질은 성실성(Conscientiousness)입니다.'
+      },
+      {
+        id: 8, chapter: '10', type: 'multi',
+        question: '[복수정답] 칼 로저스(Carl Rogers)의 인본주의 성격이론 및 인간중심 치료에 관한 설명으로 옳은 것을 모두 고르시오.',
+        options: [
+          '인간은 기본적으로 자신의 잠재력을 실현하려는 자기실현 경향성을 지닌다.',
+          '건강한 성격 발달을 위해서는 타인으로부터 받는 조건부 가치(conditions of worth)가 많아야 한다.',
+          '현실적 자기와 이상적 자기의 괴리가 클수록 심리적 부적응과 불안을 경험한다.',
+          '치료자의 기법보다 무조건적 긍정적 존중, 진솔성, 공감적 이해라는 치료자의 태도를 중시한다.'
+        ],
+        answer: [0, 2, 3],
+        explanation: '정답은 ①, ③, ④입니다. 조건부 가치(conditions of worth)는 타인의 인정을 받기 위해 본래의 자신을 억압하게 만들어 자기실현을 방해합니다.'
+      },
+      {
+        id: 9, chapter: '10', type: 'single',
+        question: '성격검사 도구에 관한 설명으로 옳은 것은?',
+        options: [
+          'MMPI-2는 모호한 잉크반점 자극을 제시하여 무의식적 갈등을 탐색하는 투사적 검사이다.',
+          '주제통각검사(TAT)는 표준화된 수백 개의 문항에 예/아니오로 응답하는 객관적 검사이다.',
+          '투사적 검사는 채점의 객관성과 신뢰도가 매우 높다는 장점이 있다.',
+          '객관적 성격검사는 반응의 왜곡이나 사회적 바람직성 편향이 개입할 가능성이 있다.',
+          'NEO-PI-R은 프로이트의 심리성적 고착 정도를 측정하기 위해 개발된 검사이다.'
+        ],
+        answer: [3],
+        explanation: 'MMPI-2와 NEO-PI-R은 객관적(자기보고식) 검사이며, 로르샤흐와 TAT는 투사적 검사입니다. 객관적 검사는 수검자가 자신을 좋게 보이려는 사회적 바람직성 편향이나 반응 왜곡이 발생할 수 있습니다.'
+      },
+      {
+        id: 10, chapter: '10', type: 'single',
+        question: '신프로이트 학파와 사회인지 이론가에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '아들러(Adler)는 열등감을 극복하고 우월성을 추구하는 노력을 인간 동기의 핵심으로 보았다.',
+          '융(Jung)은 인류 전체가 공유하는 보편적 무의식인 집단무의식과 원형(archetype) 개념을 제시했다.',
+          '반두라(Bandura)의 상호결정론에 따르면 환경만이 일방적으로 인간의 행동을 결정한다.',
+          '자기효능감(self-efficacy)은 특정 과제를 성공적으로 해낼 수 있다는 자신의 유능감에 대한 신념이다.'
+        ],
+        answer: [2],
+        explanation: '반두라의 상호결정론(reciprocal determinism)은 행동, 개인적(인지적) 요인, 환경 요인이 일방적이 아니라 상호 순환적으로 영향을 주고받음을 강조합니다.'
+      },
+
+      // --- [11장. 사회행동: 11~15번] (단일 4 + 복수정답 1) ---
+      {
+        id: 11, chapter: '11', type: 'single',
+        question: '귀인(Attribution) 편향과 오류에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '기본적 귀인 오류는 타인의 행동을 해석할 때 상황적 요인보다 내적 성향을 과대평가하는 현상이다.',
+          '행위자-관찰자 편향에 따르면 우리는 자신의 실수는 상황 탓으로, 타인의 실수는 성격 탓으로 돌린다.',
+          '자기고양 편향은 시험에 합격하면 내 노력 덕분이라 하고, 불합격하면 시험 문제가 이상했다고 여기는 것이다.',
+          '기본적 귀인 오류는 개인주의 문화보다 집단주의 문화에서 훨씬 더 강하게 나타난다.'
+        ],
+        answer: [3],
+        explanation: '기본적 귀인 오류는 개인의 자율성과 성향을 중시하는 서구 개인주의 문화권에서 동아시아 집단주의 문화권보다 더 강하게 나타납니다.'
+      },
+      {
+        id: 12, chapter: '11', type: 'single',
+        question: '레온 페스팅거(Leon Festinger)의 인지부조화(Cognitive Dissonance) 이론에 관한 설명으로 옳은 것은?',
+        options: [
+          '자신의 신념과 행동이 일치할 때 발생하는 심리적 각성 상태이다.',
+          '지루한 과제를 수행한 후 거짓말을 하게 한 실험에서 20달러를 받은 집단이 1달러를 받은 집단보다 과제를 더 재미있었다고 평가했다.',
+          '불충분한 정당화 상황에서는 외적 보상이 적을수록 태도를 변화시켜 부조화를 해소하려는 경향이 커진다.',
+          '인지부조화가 발생하면 사람들은 자신의 행동을 합리화하기보다 기존의 태도를 더욱 완고하게 고수한다.',
+          '인지부조화는 무의식적 원초아의 욕구가 억압될 때 발생하는 신경증적 불안이다.'
+        ],
+        answer: [2],
+        explanation: '페스팅거의 $1 vs $20 실험에서 1달러만 받은 집단은 외적 보상이 불충분했기 때문에 자신의 거짓말을 정당화하고자 "실제로 과제가 재미있었다"고 내적 태도를 변화시켰습니다.'
+      },
+      {
+        id: 13, chapter: '11', type: 'multi',
+        question: '[복수정답] 설득의 정교화 가능성 모델(ELM)에 관한 설명으로 옳은 것을 모두 고르시오.',
+        options: [
+          '중심경로(central route)를 통한 설득은 수용자의 동기와 인지적 능력이 높을 때 주로 작동한다.',
+          '주변경로(peripheral route)는 메시지의 논리적 근거와 주장의 질을 심층적으로 분석하는 경로이다.',
+          '유명 연예인의 이미지나 배경 음악 등에 이끌려 제품을 구매하는 것은 주변경로 처리에 해당한다.',
+          '중심경로를 통해 형성된 태도 변화는 주변경로에 의한 변화보다 지속성이 강하고 반박에 저항력이 높다.'
+        ],
+        answer: [0, 2, 3],
+        explanation: '정답은 ①, ③, ④입니다. 메시지의 논리적 근거와 주장의 질을 심층적으로 분석하는 것은 중심경로(central route)입니다.'
+      },
+      {
+        id: 14, chapter: '11', type: 'single',
+        question: '사회적 영향과 집단 역학에 관한 고전 실험 및 개념의 연결이 옳지 않은 것은?',
+        options: [
+          '애쉬(Asch)의 선분 실험: 명백한 오답임에도 집단 압력에 굴복하여 의견을 맞추는 동조 현상을 입증했다.',
+          '밀그램(Milgram)의 복종 실험: 권위자의 지시가 있을 때 평범한 사람도 타인에게 치명적 수준의 전기충격을 가할 수 있음을 보였다.',
+          '사회적 촉진(Social facilitation): 타인이 지켜볼 때 익숙하고 쉬운 과제뿐만 아니라 복잡하고 어려운 과제의 수행도 향상된다.',
+          '집단사고(Groupthink): 집단 내 응집력이 지나치게 강해 반대 의견을 억압하고 비현실적 결정을 내리는 현상이다.'
+        ],
+        answer: [2],
+        explanation: '사회적 촉진 이론(Zajonc)에 따르면 타인이 지켜볼 때 각성이 높아져 익숙하고 쉬운 과제의 수행은 향상되지만, 복잡하고 어려운 과제의 수행은 오히려 저하됩니다.'
+      },
+      {
+        id: 15, chapter: '11', type: 'single',
+        question: '집단 현상 및 대인관계 행동에 관한 설명으로 옳은 것은?',
+        options: [
+          '사회적 태만은 집단 구성원 각자의 개별 기여도가 명확히 평가될 때 가장 심하게 나타난다.',
+          '몰개성화(deindividuation)는 집단 속에서 자기인식이 높아져 도덕적 규범을 철저히 준수하는 현상이다.',
+          '방관자 효과는 위급 상황에 목격자가 많을수록 도움 행동이 줄어드는 현상으로, 책임감 분산이 주요 원인이다.',
+          '단순노출효과는 낯선 자극에 반복적으로 노출될수록 혐오감과 경계심이 증가하는 현상이다.',
+          '스턴버그의 사랑의 삼각형 이론에서 친밀감과 헌신만 있고 열정이 없어도 완전한 사랑이 된다.'
+        ],
+        answer: [2],
+        explanation: '위급 상황에서 주변에 사람이 많을수록 "누군가 돕겠지"라는 책임감 분산과 다원적 무지가 발생하여 도움 행동이 감소하는 현상을 방관자 효과라고 합니다.'
+      },
+
+      // --- [12장. 심리장애와 치료: 16~20번] (단일 4 + 복수정답 1) ---
+      {
+        id: 16, chapter: '12', type: 'single',
+        question: '이상행동을 판별하는 기준(4D)에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '주관적 불편감과 고통(Distress) 기준은 망상이나 일부 성격장애처럼 본인이 고통을 느끼지 못하는 경우를 포착하기 어렵다.',
+          '통계적 기준에서의 일탈(Deviation)은 평균에서 극단적으로 벗어난 경우를 이상으로 보므로 천재적인 지능도 포함될 수 있는 한계가 있다.',
+          '사회문화적 규범 기준은 시대와 문화에 따라 정상과 이상의 기준이 달라지는 문화적 상대성의 문제를 안고 있다.',
+          '역기능과 손상(Dysfunction/Disability) 기준은 최근 정신장애 진단 체계에서 완전히 배제되었다.'
+        ],
+        answer: [3],
+        explanation: '사회적·직업적·학업적 역기능과 손상(Dysfunction/Disability) 기준은 최근 DSM 진단 체계에 가장 핵심적으로 반영되는 기준입니다.'
+      },
+      {
+        id: 17, chapter: '12', type: 'multi',
+        question: '[복수정답] 미국정신의학회(APA)의 진단분류체계인 DSM-5-TR에 관한 설명으로 옳은 것을 모두 고르시오.',
+        options: [
+          '정신장애의 진단 및 통계 편람으로 현재 22개의 범주와 350개 이상의 하위장애를 포함한다.',
+          '이상행동과 정상행동이 질적으로 다르다고 보는 범주적 분류만을 순수하게 채택하고 있다.',
+          '전문가 간의 의사소통을 원활하게 하고 정신병리의 경험적 연구와 치료법 개발을 촉진한다.',
+          '동일 진단을 받은 환자들이 이질적일 수 있으며, 진단명으로 인한 낙인과 오명의 위험이 있다는 비판을 받는다.'
+        ],
+        answer: [0, 2, 3],
+        explanation: '정답은 ①, ③, ④입니다. DSM-5-TR은 흑백논리적인 범주적 분류뿐만 아니라 증상의 심각도를 반영하는 차원적 분류를 혼합하여 채택하고 있습니다.'
+      },
+      {
+        id: 18, chapter: '12', type: 'single',
+        question: 'DSM-5-TR의 주요 정신장애 범주와 하위 장애의 연결이 옳지 않은 것은?',
+        options: [
+          '신경발달장애: 자폐스펙트럼장애, 주의력결핍 과잉행동장애(ADHD), 투렛장애',
+          '조현병 스펙트럼 장애: 망상장애, 단기 정신병적 장애, 조현정동장애',
+          '양극성 및 관련 장애: 제1형 양극성 장애, 제2형 양극성 장애, 순환성장애',
+          '강박 및 관련 장애: 신체이형장애, 수집광, 발모광(털뽑기장애)',
+          '해리장애: 전환장애(기능성 신경학적 증상장애), 신체증상장애, 질병불안장애'
+        ],
+        answer: [4],
+        explanation: '전환장애, 신체증상장애, 질병불안장애는 해리장애가 아니라 [신체증상 및 관련 장애] 범주에 속합니다. 해리장애에는 해리성 정체성장애, 해리성 기억상실, 이인증/비현실감 장애가 포함됩니다.'
+      },
+      {
+        id: 19, chapter: '12', type: 'single',
+        question: '성격장애의 군집(Cluster) 분류 중 자기상과 기분의 극심한 불안정성, 버림받음에 대한 두려움, 충동적 자해 행동 등을 특징으로 하는 B군 성격장애는?',
+        options: [
+          '조현형 성격장애 (Schizotypal)',
+          '경계선 성격장애 (Borderline)',
+          '회피성 성격장애 (Avoidant)',
+          '강박성 성격장애 (Obsessive-Compulsive)'
+        ],
+        answer: [1],
+        explanation: '자기상, 정서, 대인관계의 극단적 불안정성과 충동성을 보이는 장애는 B군에 속하는 경계선 성격장애(Borderline Personality Disorder)입니다.'
+      },
+      {
+        id: 20, chapter: '12', type: 'single',
+        question: '현대 심리치료의 접근법 및 치료 평가에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '행동치료는 학습의 원리를 적용하여 체계적 둔감법, 노출치료, 토큰경제 등의 기법을 활용한다.',
+          '인지치료(Beck, Ellis)는 외부 사건 자체가 아니라 그 사건에 대한 부정적 해석과 비합리적 신념이 고통을 유발한다고 본다.',
+          '증거기반 실행(EBP)은 오직 연구 증거만을 반영하며 임상가의 전문성이나 환자의 가치관은 배제한다.',
+          '도도새의 판결(Dodo bird verdict)은 여러 심리치료 학파 간 효과 차이가 크지 않으며 치료적 관계가 중요함을 시사한다.'
+        ],
+        answer: [2],
+        explanation: '증거기반 실행(EBP)은 ① 가용한 최선의 연구 증거, ② 임상 전문성, ③ 환자의 가치관·특성·선호라는 세 기둥의 통합을 의미합니다.'
+      },
+
+      // --- [13장. 스트레스와 건강: 21~25번] (단일 4 + 복수정답 1) ---
+      {
+        id: 21, chapter: '13', type: 'single',
+        question: '스트레스의 생리적 반응 및 내분비 경로에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '스트레스를 받으면 뇌하수체에서 부신피질자극호르몬(ACTH)이 분비된다.',
+          '부신피질에서 분비되는 대표적 스트레스 호르몬인 코르티솔은 장기 분비 시 면역체계를 억제한다.',
+          '캐논(Cannon)은 스트레스에 대한 신체의 즉각적 대처 반응을 투쟁-도피 반응(fight-or-flight)으로 설명했다.',
+          '셀리에(Selye)의 일반적응증후군(GAS)은 경고반응 → 소진 → 저항의 3단계 순서로 진행된다.'
+        ],
+        answer: [3],
+        explanation: '한스 셀리에의 일반적응증후군(GAS)은 1단계 경고반응(Alarm) → 2단계 저항(Resistance) → 3단계 소진(Exhaustion) 순서로 진행됩니다.'
+      },
+      {
+        id: 22, chapter: '13', type: 'single',
+        question: '갈등의 유형 중 가장 스트레스가 적으며, 두 가지 매력적이고 긍정적인 목표 중에서 하나만을 선택해야 할 때 발생하는 갈등은?',
+        options: [
+          '접근-접근 갈등 (Approach-approach conflict)',
+          '회피-회피 갈등 (Avoidance-avoidance conflict)',
+          '접근-회피 갈등 (Approach-avoidance conflict)',
+          '이중 접근-회피 갈등 (Double approach-avoidance conflict)'
+        ],
+        answer: [0],
+        explanation: '둘 다 좋은 긍정적 선택지 중 하나를 고르는 상황(예: 두 곳의 좋은 직장 중 택일)은 접근-접근 갈등으로 스트레스가 가장 적습니다.'
+      },
+      {
+        id: 23, chapter: '13', type: 'multi',
+        question: '[복수정답] 심리신경면역학(PNI) 및 성격과 건강의 관계에 관한 설명으로 옳은 것을 모두 고르시오.',
+        options: [
+          '면역체계는 박테리아에 맞서는 B림프구, 바이러스·암세포를 공격하는 T림프구와 NK세포, 대식세포 등으로 구성된다.',
+          '스트레스는 바이러스나 암을 직접 만들어내지는 않지만 면역 기능을 약화시켜 질병 취약성을 높인다.',
+          'A유형 성격의 핵심 요소 중 관상성 심장병 발병을 가장 강력하게 예측하는 요인은 분노와 적대감이다.',
+          '여키스-도슨 법칙에 따르면 스트레스가 전혀 없는 상태(0)일 때 업무 성과와 건강이 가장 최적이 된다.'
+        ],
+        answer: [0, 1, 2],
+        explanation: '정답은 ①, ②, ③입니다. 적당한 스트레스(Eustress)는 각성과 동기를 부여하여 성과를 높이고 건강 유지에 도움이 됩니다.'
+      },
+      {
+        id: 24, chapter: '13', type: 'single',
+        question: '스트레스 대처(Coping) 방식에 관한 설명으로 옳은 것은?',
+        options: [
+          '문제 중심 대처는 이미 끝난 시험 결과를 기다리는 것처럼 통제 불가능한 상황에서 가장 효과적이다.',
+          '정서 중심 대처는 시험 점수 부족이나 업무 역량 부족처럼 직접 바꿀 수 있는 상황에서 우선 사용해야 한다.',
+          '문제 중심 대처가 항상 정서 중심 대처보다 우월하므로 모든 상황에서 문제 중심 대처만 써야 한다.',
+          '상황의 통제 가능성을 평가하여 통제 가능할 때는 문제 중심 대처를, 통제 불가능할 때는 정서 중심 대처를 유연하게 사용하는 것이 적응적이다.',
+          '정서 중심 대처에는 정보 탐색, 구체적 계획 수립, 직접적 행동 수정 등이 포함된다.'
+        ],
+        answer: [3],
+        explanation: '두 대처 방식 중 절대적으로 우월한 것은 없으며, 통제 가능한 상황에서는 문제 중심 대처를, 통제 불가능한 상황에서는 정서 중심 대처를 사용하는 것이 가장 적응적입니다.'
+      },
+      {
+        id: 25, chapter: '13', type: 'single',
+        question: '통제감과 스트레스에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '셀리그만의 개 실험에서 피할 수 없는 전기충격을 반복 경험한 개들은 이후 탈출구가 열려도 도망치지 않는 학습된 무기력을 보였다.',
+          '양로원 노인들에게 식물 관리와 일정 선택권을 부여하자 건강과 사기가 현저히 증진되었다.',
+          '선택의 독재(tyranny of choice)는 선택권이 무한정 많아질 때 오히려 정보 과부하와 결정 마비, 불행을 느끼는 현상이다.',
+          '외적 통제 소재를 지닌 사람은 자신의 노력이 결과를 바꾼다고 믿어 스트레스에 가장 적극적으로 대처한다.'
+        ],
+        answer: [3],
+        explanation: '자신의 운명과 보상이 자신의 행동과 노력에 달려 있다고 믿는 성향은 내적 통제 소재(internal locus of control)입니다.'
+      },
+
+      // --- [14장. 긍정심리학과 행복한 삶: 26~30번] (단일 4 + 복수정답 1) ---
+      {
+        id: 26, chapter: '14', type: 'single',
+        question: '긍정심리학(Positive Psychology)과 행복의 관점에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '1998년 미국심리학회(APA) 회장 마틴 셀리그만(Martin Seligman)이 인간의 강점과 잠재력 연구를 강조하며 주창했다.',
+          '쾌락주의적 입장(Hedonic approach)은 긍정적 정서가 많고 부정적 정서가 적으며 삶의 만족도가 높은 상태를 행복으로 본다.',
+          '자기실현적 입장(Eudaimonic approach)은 개인의 잠재력이 충분히 실현되고 성숙해지는 과정과 상태를 중시한다.',
+          '긍정심리학은 심리적 장애나 부정적 감정의 존재 자체를 전면 부정하고 오직 즐거움만을 추구하는 학문이다.'
+        ],
+        answer: [3],
+        explanation: '긍정심리학은 부정적 측면을 부정하는 것이 아니라, 심리적 문제를 치료하는 노력만큼 인간의 강점과 긍정적 기능도 과학적으로 연구하자는 분야입니다.'
+      },
+      {
+        id: 27, chapter: '14', type: 'multi',
+        question: '[복수정답] 행복의 측정 및 결정 요인에 관한 연구 결과로 옳은 것을 모두 고르시오.',
+        options: [
+          '행복의 인지적 요소는 삶의 만족도 척도(SWLS)로, 정서적 요소는 PANAS 척도 등으로 측정한다.',
+          '쌍둥이 연구 및 행복 결정 모델에 따르면 만성적 행복 수준의 약 50%는 유전적 고정점(set point), 약 40%는 의도적 활동, 약 10%는 환경 요인에 의해 설명된다.',
+          '빈곤 수준을 벗어난 이후에도 소득이 2배, 3배 증가하면 행복지수 역시 정비례하여 계속 급상승한다.',
+          '외향성(Extraversion)은 긍정정서 경향이 강하여 여러 연구에서 행복도와 일관된 정적 상관을 보인다.'
+        ],
+        answer: [0, 1, 3],
+        explanation: '정답은 ①, ②, ④입니다. 돈은 빈곤을 벗어날 때는 중요하지만, 일정 소득 수준을 넘어서면 재정적 수입 증가가 행복도에 미치는 영향은 매우 미미해집니다.'
+      },
+      {
+        id: 28, chapter: '14', type: 'single',
+        question: '셀리그만(Seligman)이 제시한 웰빙(번영)의 5가지 구성요소인 PERMA 모델에 해당하지 않는 것은?',
+        options: [
+          '긍정적 정서 (Positive emotion)',
+          '몰입 (Engagement)',
+          '관계 (Relationship)',
+          '의미 (Meaning)',
+          '물질적 부 (Affluence)'
+        ],
+        answer: [4],
+        explanation: 'PERMA의 A는 물질적 부(Affluence)가 아니라 성취(Accomplishment)를 의미합니다.'
+      },
+      {
+        id: 29, chapter: '14', type: 'single',
+        question: '칙센트미하이(Csikszentmihalyi)의 몰입(Flow) 이론에 관한 설명으로 옳지 않은 것은?',
+        options: [
+          '어떤 활동에 깊이 빠져 시간이 매우 빨리 흐르고 자의식이 사라지는 최적의 경험 상태이다.',
+          '개인의 기술(skill) 수준과 과제의 도전(challenge) 수준이 모두 높고 균형을 이룰 때 발생한다.',
+          '아무런 도전 없이 TV 채널을 돌리거나 숏폼 영상을 보며 시간을 보내는 것을 진정한 몰입이라 한다.',
+          '몰입이 진행되는 동안에는 무의식적·비정서적이지만 활동이 끝난 뒤 깊은 만족감을 준다.'
+        ],
+        answer: [2],
+        explanation: '도전 없이 단순 감각 자극에 수동적으로 빠져 시간을 보내는 상태는 진정한 몰입이 아니라 유사몰입(junk flow)에 해당합니다.'
+      },
+      {
+        id: 30, chapter: '14', type: 'single',
+        question: '매슬로우(Maslow)가 구분한 절정경험(Peak experience)과 고원경험(Plateau experience)에 관한 설명으로 옳은 것은?',
+        options: [
+          '절정경험은 의도적으로 언제든 쉽게 만들어낼 수 있으며 강도가 약하고 오래 지속된다.',
+          '고원경험은 의도치 않게 갑자기 찾아오는 순간적이고 폭발적인 황홀경과 경외감이다.',
+          '나이가 들면서 순간적인 절정경험은 감소하는 반면, 삶의 지혜와 평온함을 동반하는 고원경험은 증가하는 경향이 있다.',
+          '절정경험과 고원경험 모두 오직 정신장애 환자에게서만 나타나는 병리적 환각 상태이다.'
+        ],
+        answer: [2],
+        explanation: '절정경험은 의도치 않게 찾아오는 순간적·강렬한 황홀경이며, 고원경험은 강도는 덜하지만 지속 기간이 길고 의도적으로 유도할 수 있는 평온한 깨달음의 상태입니다.'
+      },
+
+      // --- [단답식 주관식: 31~35번] ---
+      {
+        id: 31, chapter: '9', type: 'short',
+        question: '[단답식] 지방세포에서 분비되어 시상하부에 포만 신호를 전달하고 식욕을 억제하며 에너지 소비를 촉진하는 호르몬의 명칭은 무엇인가? (정확한 용어로 쓰시오)',
+        acceptedAnswers: ['렙틴', 'leptin'],
+        displayAnswer: '렙틴 (Leptin)',
+        explanation: '지방세포에서 분비되어 식욕을 억제하는 호르몬은 렙틴(Leptin)입니다. 반대로 위에서 분비되어 배고픔을 유발하는 호르몬은 그렐린(Ghrelin)입니다.'
+      },
+      {
+        id: 32, chapter: '11', type: 'short',
+        question: '[단답식] 집단 내 응집력이 지나치게 강하여 구성원들이 만장일치의 합의를 추구하느라 반대 의견이나 비판적 평가를 억압하고 비합리적·비현실적 의사결정을 내리게 되는 현상을 무엇이라 하는가?',
+        acceptedAnswers: ['집단사고', 'groupthink'],
+        displayAnswer: '집단사고 (Groupthink)',
+        explanation: '어빙 재니스(Irving Janis)가 제시한 집단사고(Groupthink)는 집단의 조화와 만장일치를 우선시하여 대안적 사고를 억압하는 현상입니다.'
+      },
+      {
+        id: 33, chapter: '12', type: 'short',
+        question: '[단답식] 행동치료에서 불안이나 공포를 유발하는 자극에 대해 위계표를 작성한 뒤, 근육 이완 훈련과 결합하여 약한 자극부터 점진적으로 노출시켜 공포 반응을 소거하는 치료 기법은 무엇인가?',
+        acceptedAnswers: ['체계적둔감법', 'systematicdesensitization'],
+        displayAnswer: '체계적 둔감법 (Systematic Desensitization)',
+        explanation: '조셉 볼프(Joseph Wolpe)가 개발한 체계적 둔감법은 이완 반응과 공포 자극의 단계적 노출을 짝지어 역조건형성을 유도하는 대표적 행동치료 기법입니다.'
+      },
+      {
+        id: 34, chapter: '13', type: 'short',
+        question: '[단답식] 한스 셀리에(Hans Selye)가 제시한 개념으로, 지속적인 스트레스원에 노출될 때 신체가 [1단계 경고반응 → 2단계 저항 → 3단계 소진]의 세 단계를 거쳐 반응하는 현상을 무엇이라 하는가?',
+        acceptedAnswers: ['일반적응증후군', '일반적응증후군(gas)', 'gas', 'generaladaptationsyndrome'],
+        displayAnswer: '일반적응증후군 (GAS)',
+        explanation: '셀리에의 일반적응증후군(General Adaptation Syndrome, GAS)은 스트레스에 대한 신체의 보편적 3단계 생리 반응을 설명합니다.'
+      },
+      {
+        id: 35, chapter: '14', type: 'short',
+        question: '[단답식] 칙센트미하이(Csikszentmihalyi)가 제시한 개념으로, 개인의 기술(skill) 수준과 과제의 도전(challenge) 수준이 최적의 균형을 이룰 때 활동 자체에 완전히 빠져들어 시간 감각과 자의식이 사라지는 심리 상태를 무엇이라 하는가?',
+        acceptedAnswers: ['몰입', '몰입상태', 'flow', '플로우'],
+        displayAnswer: '몰입 (Flow)',
+        explanation: '기술과 도전의 균형에서 발생하는 최적의 경험 상태는 몰입(Flow)입니다.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 (State)
+    // =========================================================================
+    const state = {
+      activeTab: 'study',
+
+      // 암기장 상태
+      studyChapter: 'all',
+      memorizedIds: JSON.parse(localStorage.getItem('psych_study_memorized_v2') || '[]'),
+      revealedIds: [],
+      allRevealed: false,
+      selfGuesses: {}, // { [cardId]: { text: string, matched: boolean | null } }
+
+      // 자유 문제풀이 상태
+      quizFilter: 'all',
+      filteredQuiz: [...QUIZ_QUESTIONS],
+      singleViewMode: false,
+      currentSingleIdx: 0,
+      userAnswers: {},     // { [qId]: number[] | string }
+      checkedMap: {},      // { [qId]: { isCorrect: boolean, isPartial?: boolean } }
+      showOverallReport: false
+    };
+
+    // =========================================================================
+    // 4. 초기화 및 공통 유틸리티
+    // =========================================================================
+    window.onload = function () {
+      renderChapterFilterBar();
+      renderStudyCards();
+      renderQuizPalette();
+      renderQuizList();
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-banner');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    function normalizeTerm(str) {
+      return (str || '').toLowerCase().replace(/\s+/g, '').replace(/[()\-_.,/·]/g, '');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const studySec = document.getElementById('section-study');
+      const quizSec = document.getElementById('section-quiz');
+      const studyBtn = document.getElementById('tab-btn-study');
+      const quizBtn = document.getElementById('tab-btn-quiz');
+
+      if (tab === 'study') {
+        studySec.classList.remove('hidden');
+        quizSec.classList.add('hidden');
+        studyBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-sm';
+        quizBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+      } else {
+        studySec.classList.add('hidden');
+        quizSec.classList.remove('hidden');
+        quizBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-600 shadow-sm';
+        studyBtn.className = 'flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    // =========================================================================
+    // 5. [TAB 1] 핵심 암기장 (설명 보고 용어 맞추기) 로직
+    // =========================================================================
+    function renderChapterFilterBar() {
+      const chapters = [
+        { id: 'all', label: `전체 (${STUDY_CARDS.length})` },
+        { id: '9', label: '9장. 동기와 정서' },
+        { id: '10', label: '10장. 성격' },
+        { id: '11', label: '11장. 사회행동' },
+        { id: '12', label: '12장. 심리장애와 치료' },
+        { id: '13', label: '13장. 스트레스와 건강' },
+        { id: '14', label: '14장. 긍정심리학' }
+      ];
+
+      const bar = document.getElementById('chapter-filter-bar');
+      bar.innerHTML = chapters.map(ch => {
+        const active = state.studyChapter === ch.id;
+        return `
+          <button onclick="selectStudyChapter('${ch.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+              active
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }">
+            ${ch.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectStudyChapter(chId) {
+      state.studyChapter = chId;
+      renderChapterFilterBar();
+      renderStudyCards();
+    }
+
+    function toggleAllRevealed() {
+      state.allRevealed = !state.allRevealed;
+      state.revealedIds = state.allRevealed ? STUDY_CARDS.map(c => c.id) : [];
+      const btn = document.getElementById('toggle-all-terms-btn');
+      btn.textContent = state.allRevealed ? '🙈 전체 정답 접기' : '👁️ 전체 정답 펼치기';
+      renderStudyCards();
+    }
+
+    function revealStudyCard(cardId) {
+      if (!state.revealedIds.includes(cardId)) {
+        state.revealedIds.push(cardId);
+      } else {
+        state.revealedIds = state.revealedIds.filter(id => id !== cardId);
+      }
+      renderStudyCards();
+    }
+
+    function checkSelfGuess(event, cardId) {
+      event.stopPropagation();
+      const inputEl = document.getElementById(`guess-input-${cardId}`);
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      const card = STUDY_CARDS.find(c => c.id === cardId);
+      if (!card) return;
+
+      const normVal = normalizeTerm(val);
+      const isMatch = val.length > 0 && card.accepted.some(acc => {
+        const normAcc = normalizeTerm(acc);
+        return normVal === normAcc || (normVal.length >= 2 && normAcc.includes(normVal));
+      });
+
+      state.selfGuesses[cardId] = { text: val, matched: val.length > 0 ? isMatch : null };
+      if (!state.revealedIds.includes(cardId)) {
+        state.revealedIds.push(cardId);
+      }
+      renderStudyCards();
+    }
+
+    function toggleMemorizedCard(event, cardId) {
+      event.stopPropagation();
+      if (state.memorizedIds.includes(cardId)) {
+        state.memorizedIds = state.memorizedIds.filter(id => id !== cardId);
+      } else {
+        state.memorizedIds.push(cardId);
+      }
+      localStorage.setItem('psych_study_memorized_v2', JSON.stringify(state.memorizedIds));
+      renderStudyCards();
+    }
+
+    function updateStudyProgressBar() {
+      const total = STUDY_CARDS.length;
+      const done = state.memorizedIds.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('study-progress-label').textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById('study-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderStudyCards() {
+      updateStudyProgressBar();
+      const search = document.getElementById('study-search-input').value.trim().toLowerCase();
+      const unmemorizedOnly = document.getElementById('unmemorized-only-chk').checked;
+
+      const filtered = STUDY_CARDS.filter(card => {
+        if (state.studyChapter !== 'all' && card.chapter !== state.studyChapter) return false;
+        if (unmemorizedOnly && state.memorizedIds.includes(card.id)) return false;
+        if (search) {
+          const hay = `${card.definition} ${card.hint} ${card.term} ${card.enTerm} ${card.tip}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('study-cards-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <p class="text-slate-500 font-semibold">조건에 해당하는 암기 카드가 없습니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(card => {
+        const isRevealed = state.revealedIds.includes(card.id);
+        const isMemorized = state.memorizedIds.includes(card.id);
+        const guessObj = state.selfGuesses[card.id] || { text: '', matched: null };
+
+        return `
+          <article onclick="revealStudyCard('${card.id}')"
+            class="cursor-pointer rounded-2xl border transition-all duration-200 p-5 flex flex-col justify-between shadow-sm hover:shadow-md ${
+              isMemorized
+                ? 'bg-emerald-50/40 border-emerald-200'
+                : 'bg-white border-slate-200 hover:border-indigo-300'
+            }">
+            <div class="space-y-3">
+              <!-- 상단 메타 & 암기 완료 체크박스 -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600">
+                  ${card.chapterLabel}
+                </span>
+                <label onclick="toggleMemorizedCard(event, '${card.id}')"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer select-none transition ${
+                    isMemorized
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'
+                  }">
+                  <input type="checkbox" ${isMemorized ? 'checked' : ''} class="w-3.5 h-3.5 rounded text-emerald-600 pointer-events-none">
+                  <span>암기 완료</span>
+                </label>
+              </div>
+
+              <!-- 앞면: 개념 설명 & 단서 (핵심 용어는 숨김) -->
+              <div class="space-y-2">
+                <div class="text-[11px] font-extrabold text-indigo-600 uppercase tracking-wide">
+                  Q. 아래 설명이 가리키는 심리학 용어는?
+                </div>
+                <p class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-relaxed">
+                  ${card.definition}
+                </p>
+                <div class="text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">
+                  <span class="font-bold text-slate-600">단서:</span> ${card.hint}
+                </div>
+              </div>
+
+              <!-- 직접 용어 입력 자가 테스트 바 -->
+              <div onclick="event.stopPropagation()" class="pt-1 flex items-center gap-1.5">
+                <input id="guess-input-${card.id}" type="text"
+                  value="${(guessObj.text || '').replace(/"/g, '&quot;')}"
+                  onkeydown="if(event.key==='Enter') checkSelfGuess(event, '${card.id}')"
+                  placeholder="떠올린 용어 입력 (선택사항)..."
+                  class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <button onclick="checkSelfGuess(event, '${card.id}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white shrink-0 transition">
+                  확인
+                </button>
+              </div>
+            </div>
+
+            <!-- 뒷면(정답 영역): 클릭하거나 확인 누르면 펼쳐짐 -->
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              ${
+                isRevealed
+                  ? `<div class="card-fade space-y-2">
+                      ${
+                        guessObj.matched === true
+                          ? `<div class="text-xs font-extrabold text-emerald-600">🎯 입력한 용어 일치!</div>`
+                          : guessObj.matched === false
+                            ? `<div class="text-xs font-bold text-rose-600">입력값: "${guessObj.text}" → 아래 정답을 확인하세요</div>`
+                            : ''
+                      }
+                      <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+                        <div class="text-[11px] font-bold text-indigo-600">정답 용어</div>
+                        <div class="text-base sm:text-lg font-extrabold text-indigo-950 mt-0.5">${card.term}</div>
+                        <div class="text-xs font-medium text-indigo-700/80">${card.enTerm}</div>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 leading-relaxed">
+                        <span class="font-extrabold">💡 출제 포인트:</span> ${card.tip}
+                      </div>
+                      <div class="text-right">
+                        <span class="text-[11px] font-semibold text-slate-400 hover:text-slate-600">▲ 용어 숨기기</span>
+                      </div>
+                    </div>`
+                  : `<button onclick="event.stopPropagation(); revealStudyCard('${card.id}')"
+                      class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                      🔍 용어 확인하기
+                    </button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. [TAB 2] 자유 문제풀이 (시간 제한 없는 연습 모드) 로직
+    // =========================================================================
+    function applyQuizFilter() {
+      const val = document.getElementById('quiz-filter-select').value;
+      state.quizFilter = val;
+      if (val === 'all') {
+        state.filteredQuiz = [...QUIZ_QUESTIONS];
+      } else if (val === 'multi') {
+        state.filteredQuiz = QUIZ_QUESTIONS.filter(q => q.type === 'multi');
+      } else if (val === 'short') {
+        state.filteredQuiz = QUIZ_QUESTIONS.filter(q => q.type === 'short');
+      } else {
+        state.filteredQuiz = QUIZ_QUESTIONS.filter(q => q.chapter === val);
+      }
+      state.currentSingleIdx = 0;
+      renderQuizPalette();
+      renderQuizList();
+    }
+
+    function toggleQuizViewMode() {
+      state.singleViewMode = !state.singleViewMode;
+      const btn = document.getElementById('quiz-view-toggle-btn');
+      btn.textContent = state.singleViewMode ? '📑 전체 문제 보기' : '📄 한 문제씩 보기';
+      renderQuizList();
+    }
+
+    function stepSingleQuestion(delta) {
+      const next = state.currentSingleIdx + delta;
+      if (next >= 0 && next < state.filteredQuiz.length) {
+        state.currentSingleIdx = next;
+        renderQuizList();
+        renderQuizPalette();
+      }
+    }
+
+    function jumpToQuizQuestion(idx) {
+      state.currentSingleIdx = idx;
+      renderQuizList();
+      renderQuizPalette();
+      if (!state.singleViewMode) {
+        const q = state.filteredQuiz[idx];
+        const el = document.getElementById(`quiz-card-${q.id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function hasUserAnswer(q) {
+      const ans = state.userAnswers[q.id];
+      if (q.type === 'short') {
+        return typeof ans === 'string' && ans.trim().length > 0;
+      }
+      return Array.isArray(ans) && ans.length > 0;
+    }
+
+    function selectSingleOption(qId, optIdx) {
+      state.userAnswers[qId] = [optIdx];
+      // 이미 정답을 열어둔 상태에서 다른 보기를 누르면 채점 상태도 실시간 재계산
+      if (state.checkedMap[qId]) {
+        evaluateSingleQuestion(qId, false);
+      }
+      renderQuizPalette();
+      renderQuizList();
+    }
+
+    function toggleMultiOption(qId, optIdx) {
+      const cur = Array.isArray(state.userAnswers[qId]) ? [...state.userAnswers[qId]] : [];
+      if (cur.includes(optIdx)) {
+        state.userAnswers[qId] = cur.filter(i => i !== optIdx);
+      } else {
+        cur.push(optIdx);
+        state.userAnswers[qId] = cur.sort((a, b) => a - b);
+      }
+      if (state.checkedMap[qId]) {
+        evaluateSingleQuestion(qId, false);
+      }
+      renderQuizPalette();
+      renderQuizList();
+    }
+
+    function updateShortAnswer(qId, value) {
+      state.userAnswers[qId] = value;
+      if (state.checkedMap[qId]) {
+        evaluateSingleQuestion(qId, false);
+      }
+      renderQuizPalette();
+    }
+
+    function evaluateSingleQuestion(qId, rerender = true) {
+      const q = QUIZ_QUESTIONS.find(item => item.id === qId);
+      if (!q) return null;
+
+      let isCorrect = false;
+      let isPartial = false;
+
+      if (q.type === 'single') {
+        const arr = state.userAnswers[qId] || [];
+        isCorrect = arr.length === 1 && arr[0] === q.answer[0];
+      } else if (q.type === 'multi') {
+        const arr = state.userAnswers[qId] || [];
+        const sortedUser = [...arr].sort((a, b) => a - b);
+        const sortedAns = [...q.answer].sort((a, b) => a - b);
+        isCorrect = sortedUser.length === sortedAns.length &&
+          sortedUser.every((v, idx) => v === sortedAns[idx]);
+        if (!isCorrect && sortedUser.some(v => sortedAns.includes(v))) {
+          isPartial = true;
+        }
+      } else if (q.type === 'short') {
+        const normUser = normalizeTerm(state.userAnswers[qId]);
+        isCorrect = normUser.length > 0 && q.acceptedAnswers.some(acc => normalizeTerm(acc) === normUser);
+      }
+
+      state.checkedMap[qId] = { isCorrect, isPartial };
+
+      if (rerender) {
+        renderQuizPalette();
+        renderQuizList();
+      }
+      return state.checkedMap[qId];
+    }
+
+    function gradeAllQuestions() {
+      let correctCount = 0;
+      const chStats = {};
+
+      state.filteredQuiz.forEach(q => {
+        const res = evaluateSingleQuestion(q.id, false);
+        if (!chStats[q.chapter]) {
+          chStats[q.chapter] = { correct: 0, total: 0 };
+        }
+        chStats[q.chapter].total += 1;
+        if (res && res.isCorrect) {
+          correctCount += 1;
+          chStats[q.chapter].correct += 1;
+        }
+      });
+
+      const totalCount = state.filteredQuiz.length;
+      const wrongCount = totalCount - correctCount;
+
+      document.getElementById('report-score-headline').textContent =
+        `총 ${totalCount}문항 중 ${correctCount}문항 정답 (${Math.round((correctCount / totalCount) * 100)}%)`;
+
+      const chLabels = {
+        '9': '9장. 동기와 정서',
+        '10': '10장. 성격',
+        '11': '11장. 사회행동',
+        '12': '12장. 심리장애와 치료',
+        '13': '13장. 스트레스와 건강',
+        '14': '14장. 긍정심리학'
+      };
+
+      const chGrid = document.getElementById('report-chapter-grid');
+      chGrid.innerHTML = Object.keys(chStats).map(ch => {
+        const st = chStats[ch];
+        const pct = Math.round((st.correct / st.total) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-400' : 'bg-rose-500';
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-700">${chLabels[ch] || ch + '장'}</span>
+              <span class="text-indigo-600">${st.correct} / ${st.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const reportBox = document.getElementById('overall-report-box');
+      reportBox.classList.remove('hidden');
+
+      const retryBtn = document.getElementById('retry-wrong-only-btn');
+      const reportWrongBtn = document.getElementById('report-wrong-filter-btn');
+      if (wrongCount > 0) {
+        retryBtn.classList.remove('hidden');
+        reportWrongBtn.classList.remove('hidden');
+        reportWrongBtn.textContent = `❌ 틀린 문제만 보기 (${wrongCount}문항)`;
+      } else {
+        retryBtn.classList.add('hidden');
+        reportWrongBtn.classList.add('hidden');
+      }
+
+      renderQuizPalette();
+      renderQuizList();
+      reportBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('전체 채점이 완료되었습니다!');
+    }
+
+    function closeReportBox() {
+      document.getElementById('overall-report-box').classList.add('hidden');
+    }
+
+    function filterToWrongSummary() {
+      const wrongList = state.filteredQuiz.filter(q => {
+        const res = state.checkedMap[q.id];
+        return !res || !res.isCorrect;
+      });
+      if (wrongList.length === 0) {
+        showToast('틀린 문항이 없습니다!');
+        return;
+      }
+      state.filteredQuiz = wrongList;
+      state.currentSingleIdx = 0;
+      renderQuizPalette();
+      renderQuizList();
+      showToast(`틀린 ${wrongList.length}문항만 모아 보여줍니다.`);
+    }
+
+    function retryWrongOnly() {
+      const wrongIds = QUIZ_QUESTIONS.filter(q => {
+        const res = state.checkedMap[q.id];
+        return res && !res.isCorrect;
+      }).map(q => q.id);
+
+      if (wrongIds.length === 0) {
+        showToast('다시 풀 오답 문항이 없습니다!');
+        return;
+      }
+
+      wrongIds.forEach(id => {
+        delete state.userAnswers[id];
+        delete state.checkedMap[id];
+      });
+
+      state.filteredQuiz = QUIZ_QUESTIONS.filter(q => wrongIds.includes(q.id));
+      state.currentSingleIdx = 0;
+      closeReportBox();
+      renderQuizPalette();
+      renderQuizList();
+      showToast(`틀렸던 ${wrongIds.length}문항의 답안을 초기화했습니다. 다시 풀어보세요!`);
+    }
+
+    function resetAllQuiz() {
+      state.userAnswers = {};
+      state.checkedMap = {};
+      document.getElementById('quiz-filter-select').value = 'all';
+      state.filteredQuiz = [...QUIZ_QUESTIONS];
+      state.currentSingleIdx = 0;
+      document.getElementById('retry-wrong-only-btn').classList.add('hidden');
+      closeReportBox();
+      renderQuizPalette();
+      renderQuizList();
+      showToast('모든 문항이 초기화되었습니다.');
+    }
+
+    function renderQuizPalette() {
+      const answeredCount = state.filteredQuiz.filter(q => hasUserAnswer(q)).length;
+      document.getElementById('palette-progress-text').textContent =
+        `${answeredCount} / ${state.filteredQuiz.length} 풀이`;
+
+      const grid = document.getElementById('question-palette-grid');
+      grid.innerHTML = state.filteredQuiz.map((q, idx) => {
+        const checked = state.checkedMap[q.id];
+        const answered = hasUserAnswer(q);
+        const isCurrent = state.singleViewMode && idx === state.currentSingleIdx;
+
+        let colorClass = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (checked) {
+          if (checked.isCorrect) {
+            colorClass = 'bg-emerald-500 text-white border-emerald-600';
+          } else if (checked.isPartial) {
+            colorClass = 'bg-amber-400 text-slate-950 border-amber-500';
+          } else {
+            colorClass = 'bg-rose-500 text-white border-rose-600';
+          }
+        } else if (answered) {
+          colorClass = 'bg-indigo-100 text-indigo-800 border-indigo-400';
+        }
+
+        const multiRing = q.type === 'multi' ? 'ring-2 ring-purple-300' : '';
+        const activeRing = isCurrent ? 'scale-105 outline outline-2 outline-offset-2 outline-indigo-600' : '';
+
+        return `
+          <button onclick="jumpToQuizQuestion(${idx})"
+            class="h-9 rounded-lg text-xs font-extrabold border transition flex items-center justify-center ${colorClass} ${multiRing} ${activeRing}">
+            ${q.id}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuizList() {
+      const container = document.getElementById('quiz-list-container');
+      const navBar = document.getElementById('single-view-nav');
+
+      if (state.filteredQuiz.length === 0) {
+        navBar.classList.add('hidden');
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <p class="text-slate-500 font-semibold">표시할 문항이 없습니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const listToShow = state.singleViewMode
+        ? [state.filteredQuiz[state.currentSingleIdx]]
+        : state.filteredQuiz;
+
+      if (state.singleViewMode) {
+        navBar.classList.remove('hidden');
+        document.getElementById('single-view-counter').textContent =
+          `${state.currentSingleIdx + 1} / ${state.filteredQuiz.length}`;
+        document.getElementById('btn-prev-q').disabled = state.currentSingleIdx === 0;
+        document.getElementById('btn-next-q').disabled = state.currentSingleIdx === state.filteredQuiz.length - 1;
+      } else {
+        navBar.classList.add('hidden');
+      }
+
+      const circleNums = ['①', '②', '③', '④', '⑤'];
+
+      container.innerHTML = listToShow.map(q => {
+        const uAns = state.userAnswers[q.id];
+        const checked = state.checkedMap[q.id];
+
+        // 문항 유형 배지
+        let badge = '';
+        if (q.type === 'multi') {
+          badge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-purple-100 text-purple-700">복수정답 (모두 선택)</span>`;
+        } else if (q.type === 'short') {
+          badge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-amber-100 text-amber-800">단답식 주관식</span>`;
+        } else {
+          badge = `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-600">${q.options.length}지선다</span>`;
+        }
+
+        // 선택지 / 입력칸
+        let bodyHtml = '';
+        if (q.type === 'short') {
+          const val = typeof uAns === 'string' ? uAns : '';
+          bodyHtml = `
+            <div class="mt-4 space-y-2">
+              <label class="block text-xs font-bold text-slate-500">
+                정확한 심리학 용어를 입력하세요 (한글 또는 영문 원어 인정, 띄어쓰기 무관):
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text"
+                  value="${val.replace(/"/g, '&quot;')}"
+                  oninput="updateShortAnswer(${q.id}, this.value)"
+                  onkeydown="if(event.key==='Enter') evaluateSingleQuestion(${q.id})"
+                  placeholder="정답 용어 입력..."
+                  class="w-full sm:w-80 px-4 py-2.5 rounded-xl border-2 text-sm font-bold transition focus:outline-none ${
+                    checked
+                      ? (checked.isCorrect
+                          ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
+                          : 'border-rose-500 bg-rose-50 text-rose-900')
+                      : 'border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500'
+                  }">
+              </div>
+              ${
+                checked
+                  ? `<div class="text-sm font-extrabold text-emerald-700 pt-1">
+                      ✓ 인정 정답: ${q.displayAnswer}
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        } else {
+          const selected = Array.isArray(uAns) ? uAns : [];
+          bodyHtml = `
+            <div class="mt-4 space-y-2">
+              ${q.options.map((opt, idx) => {
+                const isSel = selected.includes(idx);
+                const isAns = q.answer.includes(idx);
+
+                let boxClass = 'border-slate-200 hover:bg-slate-50 text-slate-800';
+                let rightLabel = '';
+
+                if (checked) {
+                  if (isAns && isSel) {
+                    boxClass = 'border-emerald-500 bg-emerald-50 text-emerald-950';
+                    rightLabel = '<span class="ml-auto text-xs font-extrabold text-emerald-600 shrink-0">✓ 정답</span>';
+                  } else if (isAns && !isSel) {
+                    boxClass = 'border-amber-400 bg-amber-50 text-amber-950';
+                    rightLabel = '<span class="ml-auto text-xs font-extrabold text-amber-700 shrink-0">! 실제 정답</span>';
+                  } else if (!isAns && isSel) {
+                    boxClass = 'border-rose-500 bg-rose-50 text-rose-950';
+                    rightLabel = '<span class="ml-auto text-xs font-extrabold text-rose-600 shrink-0">✕ 오답 선택</span>';
+                  } else {
+                    boxClass = 'border-slate-200 opacity-65 text-slate-600';
+                  }
+                } else if (isSel) {
+                  boxClass = q.type === 'multi'
+                    ? 'border-purple-500 bg-purple-50 text-purple-950 ring-1 ring-purple-500'
+                    : 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-1 ring-indigo-600';
+                }
+
+                const fn = q.type === 'multi'
+                  ? `toggleMultiOption(${q.id}, ${idx})`
+                  : `selectSingleOption(${q.id}, ${idx})`;
+
+                return `
+                  <div onclick="${fn}"
+                    class="cursor-pointer p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${boxClass}">
+                    <span class="font-extrabold text-base leading-none mt-0.5 ${isSel ? 'text-indigo-600' : 'text-slate-400'}">
+                      ${q.type === 'multi' ? (isSel ? '☑' : '☐') : circleNums[idx]}
+                    </span>
+                    <span class="text-sm font-medium leading-relaxed flex-1">${opt}</span>
+                    ${rightLabel}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        // 하단 '정답 바로 확인' 버튼 및 해설 박스
+        const feedbackHtml = checked
+          ? `
+            <div class="mt-4 p-4 rounded-xl border card-fade space-y-1.5 text-xs sm:text-sm ${
+              checked.isCorrect
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                : checked.isPartial
+                  ? 'bg-amber-50 border-amber-200 text-amber-950'
+                  : 'bg-rose-50 border-rose-200 text-rose-950'
+            }">
+              <div class="font-extrabold">
+                ${
+                  checked.isCorrect
+                    ? '🎉 정답입니다!'
+                    : checked.isPartial
+                      ? '⚠️ 일부 정답만 선택했습니다. (복수정답을 모두 확인하세요)'
+                      : '❌ 오답입니다. 해설을 확인해 보세요.'
+                }
+              </div>
+              <p class="leading-relaxed">${q.explanation}</p>
+            </div>
+          `
+          : '';
+
+        return `
+          <article id="quiz-card-${q.id}" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">
+                  ${q.id}번
+                </span>
+                <span class="text-xs font-bold text-indigo-600">${q.chapter}장</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${badge}
+                <button onclick="evaluateSingleQuestion(${q.id})"
+                  class="px-3 py-1 rounded-lg text-xs font-extrabold transition ${
+                    checked
+                      ? 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      : 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'
+                  }">
+                  ${checked ? '🔄 다시 채점' : '✓ 정답 바로 확인'}
+                </button>
+              </div>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 whitespace-pre-line leading-relaxed">
+              ${q.question}
+            </h3>
+
+            ${bodyHtml}
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
